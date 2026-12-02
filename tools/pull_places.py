@@ -27,8 +27,10 @@ yuramit-data 폴더: --data → 환경변수 YURAMIT_DATA_DIR → 이 저장소 
   6. 장소 표가 무엇이 바뀌었는지 열별로 센다(좌표는 값이 같고 표기만 다른 것을 따로 센다)
 그 뒤 `python -m unittest discover tools`를 돌리고 verification/release_manifest.csv를 다시 만들어 함께 커밋한다.
 
-받는 값(yuramit-data docs/contract.md 「web/* · analytics/*」): 카테고리 = catFinal(앱과 같다), English · 中文 · 日本語 =
-공식 이름만(앱이 옮긴 이름은 웹 번역 파일에만 있다), 행 순서 = 웹 장소 순서, 좌표 = JS 숫자 표기.
+받는 값(yuramit-data docs/contract.md 「web/* · analytics/*」): 카테고리 = catFinal(앱과 같다), 中文 · 日本語 =
+공식 이름만(앱이 옮긴 이름은 웹 번역 파일에만 있다, 2026-12-02 결정), 행 순서 = 웹 장소 순서, 좌표 = JS 숫자 표기.
+English 열 규칙은 미정이다(1단계 표와 2행 차이, docs/RELEASE_NOTES.md 2026-12-02 「장소 표를 yuramit-data에서 받는다」).
+받은 표는 sha256으로 고정돼 있으므로 이 저장소에서 고치지 않고, yuramit-data가 정한 뒤 다시 받는다.
 분석 스냅숏(analysis/outputs_cosine/run_* · age_upgrade/results 등)은 다시 돌리지 않는다. 새 장소 표로 분석을
 다시 하는 것은 따로 정한다.
 """

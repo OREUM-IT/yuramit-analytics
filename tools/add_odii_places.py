@@ -2,7 +2,8 @@
 """한국관광공사 관광지 오디오 가이드(오디, Odii/themeBasedList)에 해설이 있는 관광지 가운데 장소 표에 없는 곳을 analysis/tour-places.csv에 더한다.
 
 (옮김, 2026-12-02) 장소 표는 yuramit-data(장소 정본)가 만들고 이 저장소는 tools/pull_places.py로 받기만 한다.
-`python -m tools.add_odii_places`은 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춘다(tools/moved.py).
+`python -m tools.add_odii_places` · `python tools/add_odii_places.py` 어느 쪽으로 실행해도 yuramit-data에서 할 일을 알려 주고
+종료 코드 2로 멈춘다(tools/moved.py, 파일은 읽지도 쓰지도 않는다).
 아래 설명과 함수는 정리 단계(11단계)까지 기록 · 시험(tools/fixtures/ 고정 픽스처)용으로 남긴다.
 
     DATA_GO_KR_KEY=<공공데이터포털 인증키> python tools/add_odii_places.py            # 후보만 만든다(파일은 바꾸지 않는다)

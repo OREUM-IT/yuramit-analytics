@@ -459,7 +459,7 @@ python -m unittest discover tools
 
 [`tools/pull_places.py`](tools/pull_places.py)는 그 커밋의 `data/derived/places.manifest.json`으로 파일마다 sha256을 확인하고, 분석이 읽는 꼴(17열 머리글, id 중복 없음, 시군구 표 · 별칭 · 묘비가 장소 표와 맞음)인지 본 뒤 바이트 그대로 씁니다. 받은 버전은 [`analysis/DATA_VERSION.json`](analysis/DATA_VERSION.json)(태그 · 커밋 · inputsSha · 파일별 sha256)에 적고, `verification/input_inventory.json` · [입력 목록](docs/INPUT_DATA_INDEX.md)의 행 수 · 해시도 맞춥니다. 받은 파일을 이 저장소에서 고치면 `tools/test_pull_places.py`가 실패합니다. 지금 받은 것은 yuramit-data `5cccfd6`(태그 전, inputsSha `5f5490fc…`)입니다.
 
-받은 장소 표의 값: 카테고리는 정본 분류 catFinal(앱과 같음), English · 中文 · 日本語는 공식 이름만(공식 영어 이름이 없으면 English는 한국어 이름. 앱이 옮긴 이름은 앱 번역 파일에만 있음), 행 순서는 앱 장소 순서, 좌표는 끝자리 0을 쓰지 않는 표기입니다. 1단계 표와 다른 점은 [이관 기록](docs/RELEASE_NOTES.md) 2026-12-02 「장소 표를 yuramit-data에서 받는다」에 적었습니다. 분석 스냅숏(아래 「분석 스냅숏」)은 3,109행으로 만든 그대로이며, 받은 장소 표로 분석을 다시 실행하지 않았습니다.
+받은 장소 표의 값: 카테고리는 정본 분류 catFinal(앱과 같음), 中文 · 日本語는 공식 이름만(앱이 옮긴 이름은 앱 번역 파일에만 있음), 행 순서는 앱 장소 순서, 좌표는 끝자리 0을 쓰지 않는 표기입니다. English 열 규칙은 미정입니다(지금 받은 표는 1단계 표와 2행이 다름). 1단계 표와 다른 점은 [이관 기록](docs/RELEASE_NOTES.md) 2026-12-02 「장소 표를 yuramit-data에서 받는다」에 적었습니다. 분석 스냅숏(아래 「분석 스냅숏」)은 3,109행으로 만든 그대로이며, 받은 장소 표로 분석을 다시 실행하지 않았습니다.
 
 옛 장소 표 도구(`tools/add_*` · `apply_*` · `merge_same_places` · `clean_place_sources` · `verify_coords`)는 실행하면 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춥니다([`tools/moved.py`](tools/moved.py)). 함수와 점검은 1단계 표를 떼어 둔 고정 픽스처([`tools/fixtures/`](tools/fixtures/README.md))로 계속 돌고, 정리 단계에서 함께 지웁니다. **아래 문단은 이 도구로 장소 표를 만들던 때(2026-10-03 ~ 12-02)의 기록입니다.** 문단 속 `python -m tools.…` 명령은 이제 안내만 냅니다.
 

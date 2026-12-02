@@ -1,7 +1,8 @@
 """장소 표 「출처」 칸에서 작업 기록을 지운다(앱 yuramit-frontend scripts/clean-place-sources.mjs cleanSource와 같은 규칙, 2026-10-04 사용자 요청).
 
 (옮김, 2026-12-02) 장소 표는 yuramit-data(장소 정본)가 만들고 이 저장소는 tools/pull_places.py로 받기만 한다.
-`python -m tools.clean_place_sources`은 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춘다(tools/moved.py).
+`python -m tools.clean_place_sources` · `python tools/clean_place_sources.py` 어느 쪽으로 실행해도 yuramit-data에서 할 일을 알려 주고
+종료 코드 2로 멈춘다(tools/moved.py, 파일은 읽지도 쓰지도 않는다).
 아래 설명과 함수는 정리 단계(11단계)까지 기록 · 시험(tools/fixtures/ 고정 픽스처)용으로 남긴다.
 
     python -m tools.clean_place_sources            # 바뀔 행 수만 찍는다
@@ -71,6 +72,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # python tools/<도구>.py로 실행해도 tools를 찾는다
     from tools.moved import stop
 
     sys.exit(stop("clean_place_sources"))

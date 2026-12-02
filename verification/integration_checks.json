@@ -425,7 +425,7 @@
       "ids_names_regions_coordinate_values": "unchanged (4,855 rows); equal to the app planner places (yuramit-frontend 868ae22) on category, name, region, coordinates, official zh/ja names and row order",
       "category": "167 rows (catApp -> catFinal), none into or out of stay",
       "zh_ja": "2,024 / 1,907 non-official values emptied; official 789 / 906 kept",
-      "english": "2 rows (rs119, rs284) now Korean names: the canonical projection writes official English names only",
+      "english": "2 rows (rs119, rs284) now Korean names: the yuramit-data 5cccfd6 projection writes official English names only, but these two are human name fixes (yuramit-data places/fixes.csv 373, 375) recorded as nameEnSource=app; the English rule is undecided (the 2026-12-02 decision covers 中文 and 日本語 only) and is to be settled in yuramit-data, then re-pulled",
       "other_cells": "region block kdx26 서울 -> 전국, stay minutes gjx19 '' -> 0, description gz10 trailing space -> no-break space",
       "row_order": "9 rows moved to the app order",
       "coordinate_spelling": "1,495 latitude / 1,489 longitude cells drop trailing zeros, values equal"
@@ -435,7 +435,8 @@
       "python -m unittest discover tools: 64 tests pass on Python 3.10, 3.11, 3.12, 3.13 (52 before; tool tests use the frozen step-1 fixtures in tools/fixtures/)",
       "python -m tools.pull_places --check: the 4 received files, input_inventory.json and INPUT_DATA_INDEX.md equal DATA_VERSION.json; pulling the same commit again changes no file",
       "DATA_VERSION.json equals yuramit-data `make data-version CONSUMER=analytics` output except the tag field",
-      "the 9 moved place tools exit 2 with a notice and leave the place files untouched",
+      "the 9 moved place tools exit 2 with a notice and leave the place files untouched, run as python -m tools.<tool> and as python tools/<tool>.py",
+      "a clone checked out with core.autocrlf=true (.gitattributes keeps the received files and fixtures byte for byte): pull_places --check passes and the tools tests pass, also with autocrlf=true and text=auto set globally",
       "audit_cosine_csvs.py 94 checks pass on the unchanged snapshot",
       "verify_reference.py passes",
       "legacy Node tests pass"

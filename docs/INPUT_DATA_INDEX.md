@@ -10,7 +10,8 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 2026-12-02: 장소 표 네 파일(`analysis/tour-places.csv` · `place_signgu.json` · `place_aliases.csv` · `place_tombstones.csv`)은
 yuramit-data(장소 정본)에서 `python -m tools.pull_places`로 받습니다. 받은 버전(커밋 · inputsSha · 파일별 sha256)은
 [`analysis/DATA_VERSION.json`](../analysis/DATA_VERSION.json)에 있고, 아래 표의 네 줄은 pull_places가 맞춥니다.
-카테고리는 정본 분류 catFinal, 中文 · 日本語 · English는 공식 이름만입니다. `analysis/*_places.csv` 같은 수기 장소 표는
+카테고리는 정본 분류 catFinal, 中文 · 日本語는 공식 이름만입니다. English 열 규칙은 미정입니다(1단계 표와 2행 차이,
+[이관 기록](RELEASE_NOTES.md) 2026-12-02 참고). `analysis/*_places.csv` 같은 수기 장소 표는
 옛 장소 표 도구의 입력 기록으로 남아 있고, 장소를 더하는 일은 yuramit-data에서 합니다.
 
 | 파일 | 행 수 | 열 수 | SHA256 |

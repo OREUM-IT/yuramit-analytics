@@ -16,5 +16,6 @@ yuramit-data에서 `python -m tools.pull_places`로 받습니다. 받을 때마�
 | `place_tombstones.csv` | 1단계 `analysis/place_tombstones.csv` | 42 | `e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463` |
 
 1단계는 PR #31 브랜치(`claude/trusting-gauss-rdxt77`) 9cc34db입니다. 네 파일은 그 커밋의 파일과 바이트까지 같습니다
-(git이 같은 blob으로 저장해 저장소 크기는 늘지 않습니다). 받은 정본 표가 `analysis/DATA_VERSION.json`과 같은지는
+(git이 같은 blob으로 저장해 저장소 크기는 늘지 않습니다). 저장소 뿌리의 `.gitattributes`가 이 폴더의 줄바꿈 변환을
+끄므로 `core.autocrlf=true`로 받아도 바이트가 그대로입니다. 받은 정본 표가 `analysis/DATA_VERSION.json`과 같은지는
 `tools/test_pull_places.py`가 봅니다. 정리 단계(11단계)에서 옛 도구 · 시험과 함께 지웁니다.

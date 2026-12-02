@@ -62,6 +62,10 @@ class PullFromRepo(unittest.TestCase):
         self.data = self.tmp / "yuramit-data"
         self.data.mkdir()
         git(self.data, "init", "-q")
+        # 커밋한 바이트 그대로 git show로 나와야 한다. 사용자 · 시스템 설정(Git for Windows 기본 core.autocrlf=true,
+        # 전역 text=auto)이 CRLF 투영 파일을 LF로 바꿔 커밋하지 않게 줄바꿈 변환을 끈다
+        (self.data / ".git" / "info").mkdir(parents=True, exist_ok=True)
+        (self.data / ".git" / "info" / "attributes").write_text("* -text\n", encoding="utf-8")
         self.root = self.tmp / "analytics"
         for d in ("analysis", "verification", "docs"):
             (self.root / d).mkdir(parents=True)
@@ -202,13 +206,16 @@ class MovedTools(unittest.TestCase):
         self.assertEqual(writers, set(moved.INSTEAD))
 
     def test_run_prints_notice(self):
+        """`python -m tools.<도구>`와 `python tools/<도구>.py`(스크립트 방식) 모두 안내 · 종료 코드 2"""
         before = {t: (ROOT / t).read_bytes() for t in pp.FILES.values()}
         for tool in sorted(moved.INSTEAD):
-            with self.subTest(tool):
-                r = subprocess.run([sys.executable, "-m", f"tools.{tool}", "--apply"], cwd=ROOT, capture_output=True, text=True)
-                self.assertEqual(r.returncode, 2, r.stderr)
-                self.assertIn(f"tools/{tool}.py는 yuramit-data로 옮겼습니다", r.stderr)
-                self.assertIn("python -m tools.pull_places", r.stderr)
+            for how, cmd in (("-m", ["-m", f"tools.{tool}"]), ("script", [f"tools/{tool}.py"])):
+                with self.subTest(tool=tool, how=how):
+                    r = subprocess.run([sys.executable, *cmd, "--apply"], cwd=ROOT, capture_output=True, text=True)
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    self.assertIn(f"tools/{tool}.py는 yuramit-data로 옮겼습니다", r.stderr)
+                    self.assertIn("python -m tools.pull_places", r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
         self.assertEqual({t: (ROOT / t).read_bytes() for t in pp.FILES.values()}, before)
 
 

@@ -2,8 +2,8 @@
 """장소 표 도구를 yuramit-data로 옮긴 뒤 남긴 안내(장소 정본 이관 7단계, 2026-12-02).
 
 analysis/tour-places.csv · place_signgu.json · place_aliases.csv · place_tombstones.csv는 yuramit-data(장소 정본)가
-만들고, 이 저장소는 `python -m tools.pull_places`로 받기만 한다. 아래 도구를 `python -m tools.<도구>`로 실행하면
-이 안내만 내고 종료 코드 2로 멈춘다(장소 표를 읽지도 쓰지도 않는다). 함수는 tools/test_*.py가 고정 픽스처
+만들고, 이 저장소는 `python -m tools.pull_places`로 받기만 한다. 아래 도구를 `python -m tools.<도구>`나
+`python tools/<도구>.py`로 실행하면 이 안내만 내고 종료 코드 2로 멈춘다(장소 표를 읽지도 쓰지도 않는다). 함수는 tools/test_*.py가 고정 픽스처
 (tools/fixtures/)로 계속 점검하고, 정리 단계(11단계)에서 도구 · 시험 · 픽스처를 함께 지운다.
 """
 from __future__ import annotations

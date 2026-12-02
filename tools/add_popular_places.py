@@ -2,7 +2,8 @@
 """앱 홈 '지금 인기 관광지'(한국관광공사 집중률 API)가 부르는 관광지를 analysis/tour-places.csv에 새 장소로 추가한다.
 
 (옮김, 2026-12-02) 장소 표는 yuramit-data(장소 정본)가 만들고 이 저장소는 tools/pull_places.py로 받기만 한다.
-`python -m tools.add_popular_places`은 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춘다(tools/moved.py).
+`python -m tools.add_popular_places` · `python tools/add_popular_places.py` 어느 쪽으로 실행해도 yuramit-data에서 할 일을 알려 주고
+종료 코드 2로 멈춘다(tools/moved.py, 파일은 읽지도 쓰지도 않는다).
 아래 설명과 함수는 정리 단계(11단계)까지 기록 · 시험(tools/fixtures/ 고정 픽스처)용으로 남긴다.
 
     DATA_GO_KR_KEY=<공공데이터포털 인증키> python tools/add_popular_places.py            # 전국: 후보만 만든다(파일은 바꾸지 않는다)
@@ -649,6 +650,7 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # python tools/<도구>.py로 실행해도 tools를 찾는다
     from tools.moved import stop
 
     sys.exit(stop("add_popular_places"))
