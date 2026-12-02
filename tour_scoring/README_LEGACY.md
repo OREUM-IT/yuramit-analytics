@@ -63,4 +63,4 @@ node tests/parity.cjs
 
 군집 상대 비중은 검증된 예측확률이 아니며 테마 점수도 0~1 정규화 점수가 아닙니다. 군집 가중치의 일부 합계는 반올림 때문에 0.99 또는 1.01입니다. 재현 모듈은 임의로 재정규화하지 않습니다. API 키 및 원본 앱 전체는 포함하지 않습니다.
 
-원본 저장소: https://github.com/TourLabOrganization/Tour-Navigator-App
+원본 저장소: https://github.com/OREUM-IT/Tour-Navigator-App

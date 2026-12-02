@@ -1,4 +1,4 @@
-"""장소 표의 도시 · 좌표 수정과 유네스코 표시를 표대로 맞춘다(앱 frontend scripts/apply-place-fixes.mjs · apply-badge-lists.mjs의 un과 같은 규칙).
+"""장소 표의 도시 · 좌표 수정과 유네스코 표시를 표대로 맞춘다(앱 yuramit-frontend scripts/apply-place-fixes.mjs · apply-badge-lists.mjs의 un과 같은 규칙).
 
     python -m tools.apply_place_fixes            # 바뀔 행 수만 찍는다
     python -m tools.apply_place_fixes --apply    # analysis/tour-places.csv를 고친다
