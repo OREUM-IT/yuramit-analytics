@@ -6,7 +6,7 @@
     DATA_GO_KR_KEY=<키> python -m tools.add_related_places --regions 경주 부산               # 이 지역의 시군구만
     python -m tools.add_related_places --from-json <폴더> --apply                           # 받아 둔 응답 JSON으로(네트워크 없이)
 
-규칙(앱 frontend src/lib/tour-collect.ts collectRelated와 같다):
+규칙(앱 yuramit-frontend src/lib/tour-collect.ts collectRelated와 같다):
   1. 장소(숙박 제외)가 있는 시군구 전부(analysis/place_signgu.json, add_popular_places.targets_all)마다 시군구 전체 연관 관광지 목록
      (TarRlteTarService1/areaBasedList1, 기준월 2개월 전 → 비면 3 · 4개월 전, 쪽당 2,000행 · 최대 5쪽)을 받는다.
   2. 연관 관광지(rlteTatsNm)를 시군구 코드(rlteSignguCd) · 정규화 이름으로 모아 연계 수(행 수) · 가장 좋은 순위 · 기준 관광지(tAtsNm) 몇 곳을 센다.

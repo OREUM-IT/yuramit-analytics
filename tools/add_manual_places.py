@@ -5,10 +5,10 @@
     python -m tools.add_manual_places --apply               # 새 장소를 tour-places.csv 끝에 붙이고 place_signgu.json에 시군구 코드를 넣는다
     python -m tools.add_manual_places --csv <표.csv> --apply
 
-입력 표(기본 analysis/citytour_manual_places.csv, 앱 frontend scripts/data/citytour-manual-places.csv와 같은 파일)의 열:
+입력 표(기본 analysis/citytour_manual_places.csv, 앱 yuramit-frontend scripts/data/citytour-manual-places.csv와 같은 파일)의 열:
     region(지역) · stopName(시티투어 노선 표기) · tours(노선 수) · ko · en · cat · lat · lng · signgu(법정동 시군구 코드) · muni(시군구 이름) · desc · descEn\n    · nearOk(1이면 기존 장소 250m 안이어도 다른 곳으로 보고 넣는다. 사람이 확인한 이웃 장소)\n    · coord(좌표 근거. 비면 「좌표 수기 입력(지도 검증 필요, 날짜)」, 지오코딩한 표는 「카카오 로컬 좌표 …」)\n    · source(출처 앞 문구. 비면 「시티투어 경유지(n개 노선, 노선 표기 「…」)」. 연관 관광지 표 analysis/related_manual_places.csv는 「한국관광공사 연관 관광지(… 언급)」)
 
-규칙은 앱 frontend scripts/add-manual-places.mjs와 같다(두 저장소의 장소 표가 같게 늘어난다).
+규칙은 앱 yuramit-frontend scripts/add-manual-places.mjs와 같다(두 저장소의 장소 표가 같게 늘어난다).
   1. id는 ctm<sha1("지역|이름") 앞 8자리>: 같은 지역 · 같은 이름이면 다시 돌려도 같은 id라 두 번 들어가지 않는다.
   2. 기존 장소와 250m 안이거나, 1km 안에서 이름 글자쌍이 절반 넘게 겹치면(add_popular_places.match_by_location) 이미 있는 장소다.
   3. 권역은 그 지역 행에 가장 많은 값(없으면 전국), 추천 체류는 범주의 기존 중앙값(없으면 60), English는 표의 en,

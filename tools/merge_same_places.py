@@ -4,7 +4,7 @@
     python -m tools.merge_same_places            # 합칠 쌍과 옮길 값을 찍는다(파일은 바꾸지 않는다)
     python -m tools.merge_same_places --apply    # tour-places.csv에서 drop 행을 빼고 place_signgu.json에서 drop을 지우고 analysis/place_aliases.csv에 drop → keep을 적는다
 
-입력 표는 앱 frontend scripts/data/same-places.csv와 같은 파일이다(앱은 scripts/merge-same-places.mjs가 같은 쌍을 합친다).
+입력 표는 앱 yuramit-frontend scripts/data/same-places.csv와 같은 파일이다(앱은 scripts/merge-same-places.mjs가 같은 쌍을 합친다).
 2026-10-03 전수 점검: 같은 도시 · 같은 이름(정규화) 5쌍(수기 장소가 기존 장소와 겹침), 전용 화면 묶음 ↔ 전국 목록 14쌍,
 전국 목록 안의 같은 장소 46쌍(이름이 서로를 품고 좌표 700m 안, 눈으로 확인).
 

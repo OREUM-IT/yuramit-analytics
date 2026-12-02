@@ -352,3 +352,9 @@ T 범주 구성 그림의 회색(범주 미확인) 부분을 줄이기 위해, �
 ## 2026-10-04 속초 숙소 · 관광지 · 로컬 상권
 
 - `analysis/sokcho_places.csv`(앱 `scripts/data/sokcho-places.csv`와 같은 파일): 숙소 21 · 관광지 23 · 로컬 상권 26곳. 4,316 → 4,386행, 앱 id와 같다.
+
+## 2026-12-02 저장소 이동 (OREUM-IT/yuramit-analytics)
+
+- GitHub 저장소 `TourLabOrganization/Data-Analytics`가 `OREUM-IT/yuramit-analytics`로 옮겨졌다. 서비스 이름은 유람잇(옛 이름 Tour Navigator)이다. 분석 코드 · 입력 · 결과는 그대로다.
+- README 제목 · 소개와 이동 안내(새 주소, `git remote set-url`), `tools/` 도구 설명의 앱 저장소 이름(frontend → yuramit-frontend), `tour_scoring` 원본 저장소 주소(`OREUM-IT/Tour-Navigator-App`, 기준 커밋 · 날짜는 그대로)를 새 위치로 바꿨다.
+- 명세서(MD · Word · `spec_structure.json`)의 기존 앱 비교 기준 문장과 위 날짜별 기록은 작성 당시 이름을 그대로 둔다.
