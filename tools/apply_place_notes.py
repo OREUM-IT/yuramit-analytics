@@ -1,4 +1,4 @@
-"""이미 있는 장소의 설명 끝에 명단 문장을 붙인다(앱 frontend scripts/apply-place-notes.mjs와 같은 규칙).
+"""이미 있는 장소의 설명 끝에 명단 문장을 붙인다(앱 yuramit-frontend scripts/apply-place-notes.mjs와 같은 규칙).
 
     python -m tools.apply_place_notes            # 바뀔 행 수만 찍는다
     python -m tools.apply_place_notes --apply    # analysis/tour-places.csv 「설명」 칸을 고친다

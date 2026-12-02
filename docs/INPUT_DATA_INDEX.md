@@ -11,7 +11,7 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 |---|---:|---:|---|
 | [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `b29dd6f8d835ca3fd8990ecf6d2ec85c832467a29eb32b3fb96b0d388da66c12` |
 | [analysis/citytour_manual_places.csv](../analysis/citytour_manual_places.csv) | 124 | 13 | `26951dc66690823d300413eb04cd7b1edb5d2b1c6e6ce2e12e2ccfd962664b4b` |
-| [analysis/popular_manual_places.csv](../analysis/popular_manual_places.csv) | 100 | 4 | `edf5921644302b646fd3d6ff043f26817846ffaa9a6293fd4d9b7ad07a43b010` |
+| [analysis/popular_manual_places.csv](../analysis/popular_manual_places.csv) | 100 | 4 | `c25c3544f11423ebb48355f7c5b7dc5cc7bbb0742a6f700b5327ca5ed4798b05` |
 | [analysis/related_manual_places.csv](../analysis/related_manual_places.csv) | 67 | 14 | `e02fba63c491dee30bd09543d16984cdeff15aa72ac58309fd3c6872ab9007f3` |
 | [analysis/crowd_manual_places.csv](../analysis/crowd_manual_places.csv) | 7 | 14 | `e4b0f9d62ce97e177d56c184d3e7dcf229d15fb663e1e1e4c586070e943dbfca` |
 | [analysis/same_places.csv](../analysis/same_places.csv) | 90 | 3 | `147f40121214ed96ac20422c045d9e5827db055b88168895cf6157175401fd55` |

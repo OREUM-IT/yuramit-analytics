@@ -422,3 +422,10 @@ T 범주 구성 그림의 회색(범주 미확인) 부분을 줄이기 위해, �
 - GitHub 저장소 `TourLabOrganization/Data-Analytics`가 `OREUM-IT/yuramit-analytics`로 옮겨졌다. 서비스 이름은 유람잇(옛 이름 Tour Navigator)이다. 분석 코드 · 입력 · 결과는 그대로다.
 - README 제목 · 소개와 이동 안내(새 주소, `git remote set-url`), `tools/` 도구 설명의 앱 저장소 이름(frontend → yuramit-frontend), `tour_scoring` 원본 저장소 주소(`OREUM-IT/Tour-Navigator-App`, 기준 커밋 · 날짜는 그대로)를 새 위치로 바꿨다.
 - 명세서(MD · Word · `spec_structure.json`)의 기존 앱 비교 기준 문장과 위 날짜별 기록은 작성 당시 이름을 그대로 둔다.
+
+## 2026-12-02 PR #31 병합 준비: 수기 장소는 저장된 id를 쓴다
+
+- `main`(저장소 이동 정리 #32)을 이 브랜치에 병합했다. 충돌 3파일: `docs/RELEASE_NOTES.md`(두 쪽 기록을 날짜 순으로 모두 남김), `tools/apply_place_fixes.py`(이름 수정 설명 + `yuramit-frontend` 표기), `verification/release_manifest.csv`(다시 만듦). 이 브랜치에서 새로 생긴 `tools/apply_place_notes.py` 설명의 앱 저장소 이름도 `yuramit-frontend`로 맞췄다.
+- `analysis/popular_manual_places.csv` 13행(부산 2위)의 `ro4`를 `bc4`로 고쳤다. `ro4`는 광안리해수욕장으로 합쳐서 사라진 id다(`place_aliases.csv` ro4 → bc4). 앱 `scripts/data/popular-manual.csv`와 바이트까지 같아졌다.
+- `tools/add_manual_places.py`: 이미 있는 장소는 id를 다시 계산하지 않고 저장된 id를 쓴다. 장소 표에 같은 지역 · 같은 이름의 장소가 있으면 그 id(기존(이름)), 계산한 id가 `place_aliases.csv`의 drop이면 연쇄를 끝까지 따라간 keep(기존(별칭))으로 판정하고, 위치 대조에는 이미 있는 장소로 판정된 행이 표에 적어 둔 처음 좌표도 쓴다. 고치기 전에는 커밋된 입력 표를 다시 돌리면 16곳이 새 장소로 나왔다: 합쳐서 사라진 id 13개(하맹방해수욕장 · 하이캐슬리조트 · 마량리 동백나무숲 · 유구 색동수국정원 …)가 되살아나고, `place_fixes`로 좌표를 옮긴 장소 옆의 보물 3곳(창평향교 명륜당 · 물걸리 석조대좌 · 희망리 당간지주)이 새 id를 받았다. 지금은 24개 표 모두 새 장소 0곳이다. 점검 5건 추가(46건 통과).
+- 장소 표는 바뀌지 않았다: `tour-places.csv` 4,855행은 앱(`yuramit-frontend` develop 77d85d3) 플래너 장소와 id · 이름 · 좌표 · 지역이 모두 같고, 카테고리 167곳만 다르다(분석 표는 데이터 서버 catApp, 앱은 catFinal. 분류는 catFinal로 정했고 장소 정본을 받아 쓰게 될 때 바뀐다). `place_aliases.csv` 90쌍과 `place_signgu.json`도 앱과 같다. 앱 `scripts/add-manual-places.mjs`에도 같은 저장된 id 규칙을 넣어야 한다.

@@ -90,5 +90,58 @@ class ManualRows(unittest.TestCase):
         self.assertEqual(verdicts[0]["장소 id"], "gj2")
 
 
+class StoredId(unittest.TestCase):
+    """이미 있는 장소는 저장된 id를 쓴다(id를 다시 계산해 새 장소를 만들지 않는다)"""
+
+    def test_stored_id_by_region_and_name(self):
+        # place_fixes로 도시를 고친 장소: 저장된 id는 옛 도시로 계산한 값이라 지금 도시 · 이름으로 다시 계산하면 다르다
+        stored = place(m.manual_id("대전", "칠백의총"), "금산", "칠백의총", 36.1, 127.5)
+        rows = [row(region="금산", ko="칠백의총", lat="36.5", lng="127.9")]  # 좌표도 멀다
+        self.assertNotEqual(m.manual_id("금산", "칠백의총"), stored["id"])
+        new, verdicts = m.manual_rows(rows, POOL + [stored])
+        self.assertEqual(new, [])
+        self.assertEqual((verdicts[0]["판정"], verdicts[0]["장소 id"]), ("기존(이름)", stored["id"]))
+
+    def test_merged_id_is_not_revived(self):
+        # 합쳐서 사라진 id(place_aliases.csv drop)는 다시 넣지 않고 남긴 장소로 본다. 연쇄는 끝까지 따라간다
+        pid = m.manual_id("경주", "새정원")
+        new, verdicts = m.manual_rows([row()], POOL, aliases={pid: "gjx9", "gjx9": "gj3"})
+        self.assertEqual(new, [])
+        self.assertEqual((verdicts[0]["판정"], verdicts[0]["장소 id"], verdicts[0]["장소 이름"]), ("기존(별칭)", "gj3", "대릉원"))
+        # 별칭표가 없으면 예전처럼 새 장소(앱과 같은 id)
+        self.assertEqual([n["id"] for n in m.manual_rows([row()], POOL)[0]], [pid])
+
+    def test_alias_cycle_stops(self):
+        self.assertEqual(m.alias_target("a", {"a": "b", "b": "a"}), "b")
+        self.assertEqual(m.alias_target("a", {}), "a")
+
+    def test_recorded_coordinates_of_existing_rows(self):
+        # 같은 절터의 보물 두 행: 처음에는 둘째 행이 첫째 행(250m 안)으로 판정됐다. 첫째 장소의 좌표를 3km 옮긴 뒤에도 같게 판정한다
+        first = row(ko="물걸리 삼층석탑", lat="35.9000", lng="129.3000")
+        second = row(ko="물걸리 석조대좌", lat="35.9000", lng="129.3000")
+        moved = place(m.manual_id("경주", "물걸리 삼층석탑"), "경주", "물걸리 삼층석탑", 35.927, 129.3)
+        new, verdicts = m.manual_rows([first, second], POOL + [moved])
+        self.assertEqual(new, [])
+        self.assertEqual([v["판정"] for v in verdicts], ["기존(id)", "기존(위치)"])
+        self.assertEqual((verdicts[1]["장소 id"], verdicts[1]["장소 이름"]), (moved["id"], "물걸리 삼층석탑"))
+
+
+class CommittedTables(unittest.TestCase):
+    """커밋된 입력 표를 다시 돌려도 새 id가 생기지 않는다(합친 id · 고친 장소를 되살리지 않는다)"""
+
+    def test_rerun_mints_no_ids(self):
+        from tools.add_popular_places import read_places
+        from tools.merge_same_places import read_aliases
+
+        places = read_places(m.PLACES_CSV)
+        aliases = {drop: keep for drop, (keep, _) in read_aliases(m.ALIASES_CSV).items()}
+        tables = sorted(p for p in (m.ROOT / "analysis").glob("*_places.csv") if {"region", "ko", "lat", "lng"} <= set((m.read_manual(p) or [{}])[0]))
+        self.assertGreater(len(tables), 10)
+        for path in tables:
+            with self.subTest(table=path.name):
+                new, _ = m.manual_rows(m.read_manual(path), places, aliases=aliases)
+                self.assertEqual([n["id"] for n in new], [])
+
+
 if __name__ == "__main__":
     unittest.main()
