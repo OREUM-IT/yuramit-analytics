@@ -446,6 +446,18 @@
     "sha256": "da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb"
   },
   {
+    "file": "analysis/place_tombstones.csv",
+    "rows": 42,
+    "columns": [
+      "id",
+      "ko",
+      "reason",
+      "removedAt"
+    ],
+    "encoding": "utf-8-sig",
+    "sha256": "e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463"
+  },
+  {
     "file": "analysis/user_manual_places.csv",
     "rows": 3,
     "columns": [
@@ -558,10 +570,11 @@
       "descEn",
       "nearOk",
       "source",
-      "coord"
+      "coord",
+      "placeId"
     ],
     "encoding": "utf-8",
-    "sha256": "5fe35404ff46f136228b5900152c47edf7bc90675dddffb0b5873aaf4217cc1b"
+    "sha256": "fbbc732965bffde6ec7cbe0081b3bba362db7e8bbf3fbdc6ea2a5bb432bec068"
   },
   {
     "file": "analysis/k100_list.csv",

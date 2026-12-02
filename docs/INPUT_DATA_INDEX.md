@@ -16,12 +16,13 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 | [analysis/crowd_manual_places.csv](../analysis/crowd_manual_places.csv) | 7 | 14 | `e4b0f9d62ce97e177d56c184d3e7dcf229d15fb663e1e1e4c586070e943dbfca` |
 | [analysis/same_places.csv](../analysis/same_places.csv) | 90 | 3 | `147f40121214ed96ac20422c045d9e5827db055b88168895cf6157175401fd55` |
 | [analysis/place_aliases.csv](../analysis/place_aliases.csv) | 90 | 3 | `da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb` |
+| [analysis/place_tombstones.csv](../analysis/place_tombstones.csv) | 42 | 4 | `e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463` |
 | [analysis/user_manual_places.csv](../analysis/user_manual_places.csv) | 3 | 14 | `69b734d7dd0f1313e5a50c70a0e0a0f30475abdeae476cd548432a6194c5b7d7` |
 | [analysis/popular_match.csv](../analysis/popular_match.csv) | 4 | 4 | `00391b88a0526e0cbb04e0ab5f1688950564884d2139e5085a3156e8f0247463` |
 | [analysis/national_treasure_places.csv](../analysis/national_treasure_places.csv) | 29 | 15 | `6fb223b1e3f02001b7bbcf56f61192cf3614fcfbbd3f8d55f5f028d7988bb01c` |
 | [analysis/national_treasure_places_2.csv](../analysis/national_treasure_places_2.csv) | 34 | 14 | `2520e708dea7959fa59dedefcb505848b76411178ec75b2a319f2fca66b71b0f` |
 | [analysis/treasure_sites.csv](../analysis/treasure_sites.csv) | 577 | 8 | `ef3e90098af8f6a9757ec0fa5100839bff31a690ec83db31c0d9f9db90ded2a6` |
-| [analysis/treasure_places.csv](../analysis/treasure_places.csv) | 532 | 15 | `5fe35404ff46f136228b5900152c47edf7bc90675dddffb0b5873aaf4217cc1b` |
+| [analysis/treasure_places.csv](../analysis/treasure_places.csv) | 532 | 16 | `fbbc732965bffde6ec7cbe0081b3bba362db7e8bbf3fbdc6ea2a5bb432bec068` |
 | [analysis/k100_list.csv](../analysis/k100_list.csv) | 100 | 9 | `c92d79b7c544daeb73fe27b783e7cccd0f55458dce3418c91d76b5c2ac71f12c` |
 | [analysis/open_tourism_list.csv](../analysis/open_tourism_list.csv) | 211 | 7 | `c6a65f9a885602ac0e752adf6e1de73ad10cbc857ef5796dce4c08a38b1a956c` |
 | [analysis/open_tourism_places.csv](../analysis/open_tourism_places.csv) | 32 | 15 | `0d1de70ffbd52870c34771868a8685d2ae99d9fa3cdb21e4a4ec481b6cbf48f0` |
