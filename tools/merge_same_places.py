@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """같은 장소가 두 번 들어간 쌍을 하나로 합친다(analysis/same_places.csv: keep · drop · reason).
 
+(옮김, 2026-12-02) 장소 표는 yuramit-data(장소 정본)가 만들고 이 저장소는 tools/pull_places.py로 받기만 한다.
+`python -m tools.merge_same_places`은 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춘다(tools/moved.py).
+아래 설명과 함수는 정리 단계(11단계)까지 기록 · 시험(tools/fixtures/ 고정 픽스처)용으로 남긴다.
+
     python -m tools.merge_same_places            # 합칠 쌍과 옮길 값을 찍는다(파일은 바꾸지 않는다)
     python -m tools.merge_same_places --apply    # tour-places.csv에서 drop 행을 빼고 place_signgu.json에서 drop을 지우고 analysis/place_aliases.csv에 drop → keep을 적는다
 
@@ -155,4 +159,6 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from tools.moved import stop
+
+    sys.exit(stop("merge_same_places"))

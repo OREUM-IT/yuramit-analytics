@@ -9,7 +9,8 @@ from pathlib import Path
 
 from tools import add_popular_places as m
 
-ROOT = Path(__file__).resolve().parents[1]
+# 고정 픽스처: 1단계(PR #31) 장소 표 사본. 실제 analysis/ 장소 표는 yuramit-data에서 받아 바뀐다(tools/fixtures/README.md)
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def body(items, total=None):
@@ -66,7 +67,7 @@ class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.places = self.tmp / "tour-places.csv"
-        shutil.copy(ROOT / "analysis" / "tour-places.csv", self.places)
+        shutil.copy(FIXTURES / "tour-places.csv", self.places)
         self.fx = self.tmp / "fx"
         self.fx.mkdir()
 
@@ -171,7 +172,7 @@ class EndToEnd(unittest.TestCase):
 
     def test_targets_all_covers_every_region(self):
         places = m.read_places(self.places)
-        signgu = m.read_signgu(ROOT / "analysis" / "place_signgu.json")
+        signgu = m.read_signgu(FIXTURES / "place_signgu.json")
         targets = m.targets_all(places, signgu)
         regions = {p["지역"] for p in places if p["카테고리"] != "stay"}
         codes = [c for t in targets for c in t["codes"]]
@@ -203,7 +204,7 @@ class EndToEnd(unittest.TestCase):
 
     def test_all_scope_adds_signgu_code_and_region_macro(self):
         # 전국 범위: 양평(ro 행, 권역 전국)에 새 장소가 생기면 권역은 그 지역 값, 코드는 관광정보 법정동 코드로 place_signgu에 들어간다
-        signgu = m.read_signgu(ROOT / "analysis" / "place_signgu.json")
+        signgu = m.read_signgu(FIXTURES / "place_signgu.json")
         places = m.read_places(self.places)
         targets = m.targets_all(places, signgu, regions=["양평"])
         code = targets[0]["codes"][0]
@@ -221,7 +222,7 @@ class EndToEnd(unittest.TestCase):
         self.put("crowd_51210_p1.json", [crowd("속초해수욕장", "51210", 70, nm="속초시")])
         before = self.places.read_bytes()
         out = self.tmp / "out"
-        rc = m.main(["--places", str(self.places), "--from-json", str(self.fx), "--scope", "home", "--regions", "속초", "--date", "2026-10-01", "--out", str(out)])
+        rc = m.main(["--places", str(self.places), "--signgu", str(FIXTURES / "place_signgu.json"), "--from-json", str(self.fx), "--scope", "home", "--regions", "속초", "--date", "2026-10-01", "--out", str(out)])
         self.assertEqual(rc, 0)
         self.assertEqual(self.places.read_bytes(), before)
         self.assertTrue((out / "popular_candidates_20261001.csv").is_file() and (out / "popular_new_rows_20261001.csv").is_file())

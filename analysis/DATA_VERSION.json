@@ -1,0 +1,23 @@
+{
+  "tag": null,
+  "commit": "5cccfd602543967c0b30990553efda756009e80a",
+  "inputsSha": "5f5490fc2cd1f759f927ddd75d72db83c8eea7d2b7a9afc4cb7374bcef9a4f3e",
+  "files": {
+    "analytics/place_aliases.csv": {
+      "target": "analysis/place_aliases.csv",
+      "sha256": "da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb"
+    },
+    "analytics/place_signgu.json": {
+      "target": "analysis/place_signgu.json",
+      "sha256": "b487cf4d70b8a11de3bd5d4a46c82ddadf7f27bc1a9cccb96e70a1cee66e2da5"
+    },
+    "analytics/place_tombstones.csv": {
+      "target": "analysis/place_tombstones.csv",
+      "sha256": "e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463"
+    },
+    "analytics/tour-places.csv": {
+      "target": "analysis/tour-places.csv",
+      "sha256": "be7d101a5b4db7aa8a682cc4f110daff9bb5455a2f9f19f0b0bc92980bfd9589"
+    }
+  }
+}

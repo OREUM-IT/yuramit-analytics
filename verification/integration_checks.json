@@ -415,5 +415,30 @@
       "legacy Node tests pass",
       "spec MD/JSON/Word text consistent"
     ]
+  },
+  "places_pull_from_data": {
+    "date": "2026-12-02",
+    "analysis_run": "run_20260929_234547_706228 (unchanged, not rerun)",
+    "input_change": "analysis/tour-places.csv, place_signgu.json, place_aliases.csv and place_tombstones.csv are pulled from yuramit-data (place canonical) commit 5cccfd6 (inputsSha 5f5490fc..., no tag yet) by tools/pull_places.py; analysis/DATA_VERSION.json records tag, commit, inputsSha and per-file sha256",
+    "decisions": "category = catFinal (same as the app); 中文 and 日本語 keep official names only",
+    "tour_places_vs_step1": {
+      "ids_names_regions_coordinate_values": "unchanged (4,855 rows); equal to the app planner places (yuramit-frontend 868ae22) on category, name, region, coordinates, official zh/ja names and row order",
+      "category": "167 rows (catApp -> catFinal), none into or out of stay",
+      "zh_ja": "2,024 / 1,907 non-official values emptied; official 789 / 906 kept",
+      "english": "2 rows (rs119, rs284) now Korean names: the canonical projection writes official English names only",
+      "other_cells": "region block kdx26 서울 -> 전국, stay minutes gjx19 '' -> 0, description gz10 trailing space -> no-break space",
+      "row_order": "9 rows moved to the app order",
+      "coordinate_spelling": "1,495 latitude / 1,489 longitude cells drop trailing zeros, values equal"
+    },
+    "snapshot": "analysis snapshot (3,109 places) not rerun; all 167 category changes are among its 3,109 ids, so a rerun would change the G/GC inputs",
+    "checks": [
+      "python -m unittest discover tools: 64 tests pass on Python 3.10, 3.11, 3.12, 3.13 (52 before; tool tests use the frozen step-1 fixtures in tools/fixtures/)",
+      "python -m tools.pull_places --check: the 4 received files, input_inventory.json and INPUT_DATA_INDEX.md equal DATA_VERSION.json; pulling the same commit again changes no file",
+      "DATA_VERSION.json equals yuramit-data `make data-version CONSUMER=analytics` output except the tag field",
+      "the 9 moved place tools exit 2 with a notice and leave the place files untouched",
+      "audit_cosine_csvs.py 94 checks pass on the unchanged snapshot",
+      "verify_reference.py passes",
+      "legacy Node tests pass"
+    ]
   }
 }

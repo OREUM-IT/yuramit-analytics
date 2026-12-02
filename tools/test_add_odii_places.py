@@ -10,7 +10,8 @@ from pathlib import Path
 from tools import add_odii_places as m
 from tools.add_popular_places import JsonDirApi
 
-ROOT = Path(__file__).resolve().parents[1]
+# 고정 픽스처: 1단계(PR #31) 장소 표 사본. 실제 analysis/ 장소 표는 yuramit-data에서 받아 바뀐다(tools/fixtures/README.md)
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def body(items, total=None):
@@ -49,7 +50,7 @@ class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.places = self.tmp / "tour-places.csv"
-        shutil.copy(ROOT / "analysis" / "tour-places.csv", self.places)
+        shutil.copy(FIXTURES / "tour-places.csv", self.places)
         self.fx = self.tmp / "fx"
         self.fx.mkdir()
 
@@ -74,7 +75,7 @@ class EndToEnd(unittest.TestCase):
         self.put("search_새해설오름.json", [])
         self.put("search_주소없는곳.json", [search("주소없는곳", "9002", 35.0, 129.0)])  # 1km 밖 → 못 씀
         api = JsonDirApi(self.fx)
-        signgu = m.read_signgu(ROOT / "analysis" / "place_signgu.json")
+        signgu = m.read_signgu(FIXTURES / "place_signgu.json")
         cand, new = m.collect(api, places, log=lambda *_: None, signgu=signgu)
         self.assertEqual([c["판정"] for c in cand], ["기존(이름)", "기존(위치)", "신규", "신규", "신규", "지역 없음(건너뜀)"])
         self.assertEqual(cand[0]["장소 id"], "gjx1")
@@ -102,7 +103,7 @@ class EndToEnd(unittest.TestCase):
         self.put("odii_ko_p1.json", [theme("2", "경주 불국사", 35.7923, 129.3317, "경상북도", "경주시")])
         before = self.places.read_bytes()
         out = self.tmp / "out"
-        rc = m.main(["--places", str(self.places), "--signgu", str(ROOT / "analysis" / "place_signgu.json"), "--from-json", str(self.fx), "--out", str(out)])
+        rc = m.main(["--places", str(self.places), "--signgu", str(FIXTURES / "place_signgu.json"), "--from-json", str(self.fx), "--out", str(out)])
         self.assertEqual(rc, 0)
         self.assertEqual(self.places.read_bytes(), before)
         self.assertTrue(sorted(out.glob("odii_candidates_*.csv")) and sorted(out.glob("odii_new_rows_*.csv")))

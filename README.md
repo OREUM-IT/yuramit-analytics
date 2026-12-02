@@ -437,7 +437,7 @@ Jupyter에서는 `analysis` 폴더에서 [Tour_Navigator_Integrated.ipynb](analy
 
 | 입력 | 위치 | 용도 |
 |---|---|---|
-| 전국 여행장소 | `analysis/tour-places.csv` | 범주·체류·유네스코 표식, G/GC 군집 |
+| 전국 여행장소 | `analysis/tour-places.csv`(yuramit-data에서 받음, 아래 참고) | 범주·체류·유네스코 표식, G/GC 군집 |
 | 지역 시티투어 | `analysis/citytour.csv` | 코스 정제·장소 연결·범주 비중, T/TC 군집 |
 | 경유지 범주 검토표 | `analysis/stop_category_review.csv` | 이름만으로 범주를 정할 수 없는 경유지 30행의 범주와 근거 |
 | 지역별 내국인 지출 비율 | `analysis/spending_csv/spend_region.csv` | 지역 관광공급과 지출의 설명 회귀 |
@@ -445,6 +445,23 @@ Jupyter에서는 `analysis` 폴더에서 [Tour_Navigator_Integrated.ipynb](analy
 | 연령별 인기관광지 | `age_upgrade/data/raw/` | 연령 지표와 A 군집 |
 | 지역 성별·연령별 방문자 구성비 | `demographic_upgrade/data/raw/` | 주변비율 지표와 R 군집 |
 | 2026 해외한류실태조사 집계치 | `hallyu_preprocessed_csv/` | 전처리 CSV 8개, 통계값·설계계수·적용조건 |
+
+#### 장소 표는 yuramit-data에서 받습니다 (2026-12-02~)
+
+`analysis/tour-places.csv` · `place_signgu.json` · `place_aliases.csv`(합친 id → 남긴 id) · `place_tombstones.csv`(아주 뺀 id)는 [yuramit-data](https://github.com/OREUM-IT/yuramit-data)(장소 정본)가 만들고, 이 저장소는 받기만 합니다. 장소를 더하거나 합치거나 좌표 · 이름 · 분류를 고칠 일은 yuramit-data에서 합니다(`make place-add` · `make place-merge` · `make place-fix` → `make places`, yuramit-data `docs/pipeline.md` 「장소 정본 다루기」).
+
+```bash
+python -m tools.pull_places --ref <태그|커밋>   # yuramit-data 클론(--data · YURAMIT_DATA_DIR · 기본 ../yuramit-data)의 그 커밋에서 받는다
+python -m tools.pull_places                     # analysis/DATA_VERSION.json의 커밋을 다시 받는다(바뀐 파일이 없어야 정상)
+python -m tools.pull_places --check             # 받은 파일 · 입력 목록이 DATA_VERSION.json과 같은지만 본다
+python -m unittest discover tools
+```
+
+[`tools/pull_places.py`](tools/pull_places.py)는 그 커밋의 `data/derived/places.manifest.json`으로 파일마다 sha256을 확인하고, 분석이 읽는 꼴(17열 머리글, id 중복 없음, 시군구 표 · 별칭 · 묘비가 장소 표와 맞음)인지 본 뒤 바이트 그대로 씁니다. 받은 버전은 [`analysis/DATA_VERSION.json`](analysis/DATA_VERSION.json)(태그 · 커밋 · inputsSha · 파일별 sha256)에 적고, `verification/input_inventory.json` · [입력 목록](docs/INPUT_DATA_INDEX.md)의 행 수 · 해시도 맞춥니다. 받은 파일을 이 저장소에서 고치면 `tools/test_pull_places.py`가 실패합니다. 지금 받은 것은 yuramit-data `5cccfd6`(태그 전, inputsSha `5f5490fc…`)입니다.
+
+받은 장소 표의 값: 카테고리는 정본 분류 catFinal(앱과 같음), English · 中文 · 日本語는 공식 이름만(공식 영어 이름이 없으면 English는 한국어 이름. 앱이 옮긴 이름은 앱 번역 파일에만 있음), 행 순서는 앱 장소 순서, 좌표는 끝자리 0을 쓰지 않는 표기입니다. 1단계 표와 다른 점은 [이관 기록](docs/RELEASE_NOTES.md) 2026-12-02 「장소 표를 yuramit-data에서 받는다」에 적었습니다. 분석 스냅숏(아래 「분석 스냅숏」)은 3,109행으로 만든 그대로이며, 받은 장소 표로 분석을 다시 실행하지 않았습니다.
+
+옛 장소 표 도구(`tools/add_*` · `apply_*` · `merge_same_places` · `clean_place_sources` · `verify_coords`)는 실행하면 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춥니다([`tools/moved.py`](tools/moved.py)). 함수와 점검은 1단계 표를 떼어 둔 고정 픽스처([`tools/fixtures/`](tools/fixtures/README.md))로 계속 돌고, 정리 단계에서 함께 지웁니다. **아래 문단은 이 도구로 장소 표를 만들던 때(2026-10-03 ~ 12-02)의 기록입니다.** 문단 속 `python -m tools.…` 명령은 이제 안내만 냅니다.
 
 한국관광공사 집중률 API(앱 홈 "지금 인기 관광지"가 쓰는 자료)에 나오는 관광지 가운데 장소 표에 없는 곳은 [`tools/add_popular_places.py`](tools/add_popular_places.py)로 `analysis/tour-places.csv`에 더할 수 있습니다. 기본(`--scope all`)은 장소 표의 124개 지역 전부를 대상으로, 장소(숙박 제외)가 있는 시군구 211곳([`analysis/place_signgu.json`](analysis/place_signgu.json)의 법정동 코드, 앱 `signgu.json`과 같음)의 집중률을 받아 지역마다 상위 10곳을 후보로 삼습니다. `--scope home`은 앱 홈 칩 10개 도시(서울·부산·제주·경주·강릉·전주·인천·속초·대구·춘천)만 앱과 같은 시군구 선택으로 봅니다. 후보는 같은 지역 장소와 이름(점수 2 이상)·위치(관광정보 좌표 250m 안)로 맞춰 보고 남는 곳만 `pop<관광정보 contentid>` id의 새 행으로 만듭니다(앱 `scripts/add-popular-places.mjs`가 만드는 추가 장소와 같은 id)(범주는 관광정보 분류, 추천 체류는 그 범주의 기존 중앙값, 출처에 관광정보 contentid, 시군구 코드는 `place_signgu.json`에 추가). 기본은 후보 판정표와 새 행 CSV만 `analysis/popular_added/`에 쓰고, `--apply`를 주어야 장소 표에 붙입니다. 인증키는 환경변수 `DATA_GO_KR_KEY`로만 받습니다. 붙인 뒤에는 분석을 다시 실행해야 군집과 코스 연결에 반영됩니다. 점검은 `python -m unittest tools.test_add_popular_places`입니다.
 
@@ -534,7 +551,7 @@ python run_session.py examples/full_session.json
 | `hallyu_preprocessed_csv/` | 2026 해외한류실태조사 전처리 CSV | 보조 자료 |
 | `tour_scoring/`, `survey_legacy/`, `session_results/`, `examples/`, `run_session.py` | 기존 v1~v4 산식과 세션 예제. 세션 실행기는 최신 설문 추천도 나란히 저장. 연령·지역 구성 분석이 만든 앱 데이터는 `tour_scoring/data`에 둠 | 비교용 |
 | `verification/` | 실행 로그, 검증 결과, 전체 파일 SHA256 | 검증 기록 |
-| `tools/` | 인기 관광지 추가(`add_popular_places.py`) · 오디 해설 관광지 추가(`add_odii_places.py`) · 연관 관광지 전수 재조사(`add_related_places.py`) · 수기 장소 추가(`add_manual_places.py`) · 같은 장소 통합(`merge_same_places.py`) · 좌표 대조(`verify_coords.py`) 도구와 점검 | 입력 갱신 |
+| `tools/` | 장소 표 받기(`pull_places.py`, yuramit-data에서). 옛 장소 표 도구(인기 · 오디 · 연관 관광지 추가, 수기 장소 추가, 같은 장소 통합, 좌표 대조 …)는 yuramit-data로 옮겨 안내만 남김(`moved.py`), 점검은 고정 픽스처(`fixtures/`)로 | 입력 받기 |
 | `archive/` | 이전 버전 안내 | 보관 |
 
 ## 해석할 때 주의할 점
@@ -570,4 +587,4 @@ python run_session.py examples/full_session.json
 git remote set-url origin https://github.com/OREUM-IT/yuramit-analytics.git
 ```
 
-함께 옮긴 저장소: 웹 앱 [yuramit-frontend](https://github.com/OREUM-IT/yuramit-frontend)(`tools/`의 장소 표 도구가 같은 규칙을 따름), [yuramit-backend](https://github.com/OREUM-IT/yuramit-backend), [yuramit-data](https://github.com/OREUM-IT/yuramit-data), [yuramit-android](https://github.com/OREUM-IT/yuramit-android), 기존 앱 [Tour-Navigator-App](https://github.com/OREUM-IT/Tour-Navigator-App)(이름 그대로).
+함께 옮긴 저장소: 웹 앱 [yuramit-frontend](https://github.com/OREUM-IT/yuramit-frontend), [yuramit-backend](https://github.com/OREUM-IT/yuramit-backend), [yuramit-data](https://github.com/OREUM-IT/yuramit-data)(장소 정본. 2026-12-02부터 장소 표를 여기서 받음), [yuramit-android](https://github.com/OREUM-IT/yuramit-android), 기존 앱 [Tour-Navigator-App](https://github.com/OREUM-IT/Tour-Navigator-App)(이름 그대로).

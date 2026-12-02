@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """사람이 좌표를 적은 장소 표(CSV)를 analysis/tour-places.csv에 새 장소로 추가한다(인증키 · 네트워크 없이).
 
+(옮김, 2026-12-02) 장소 표는 yuramit-data(장소 정본)가 만들고 이 저장소는 tools/pull_places.py로 받기만 한다.
+`python -m tools.add_manual_places`은 yuramit-data에서 할 일을 알려 주고 종료 코드 2로 멈춘다(tools/moved.py).
+아래 설명과 함수는 정리 단계(11단계)까지 기록 · 시험(tools/fixtures/ 고정 픽스처)용으로 남긴다.
+
     python -m tools.add_manual_places                       # 후보 판정만 찍는다(파일은 바꾸지 않는다)
     python -m tools.add_manual_places --apply               # 새 장소를 tour-places.csv 끝에 붙이고 place_signgu.json에 시군구 코드를 넣는다
     python -m tools.add_manual_places --csv <표.csv> --apply
@@ -256,4 +260,6 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from tools.moved import stop
+
+    sys.exit(stop("add_manual_places"))
