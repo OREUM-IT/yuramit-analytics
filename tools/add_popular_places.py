@@ -6,7 +6,7 @@
     DATA_GO_KR_KEY=<키> python tools/add_popular_places.py --scope home               # 앱 홈 칩 10개 도시만(앱과 같은 시군구 선택)
     python tools/add_popular_places.py --from-json <폴더> --apply                      # 받아 둔 응답 JSON으로(네트워크 없이)
 
-규칙은 앱(frontend src/lib/tour-popular.ts · tour-api.ts)과 같다.
+규칙은 앱(yuramit-frontend src/lib/tour-popular.ts · tour-api.ts)과 같다.
   1. 시군구마다 집중률 행을 받는다(TatsCnctrRateService/tatsCnctrRatedList, areaCd·signguCd만, 쪽당 1,000행 · 최대 5쪽).
      강원 51·전북 52로 그 시군구 행이 없으면 옛 코드 42·45로 한 번 더 부른다. 어느 시군구를 부르느냐는 --scope로 정한다.
        all(기본): 장소 표의 124개 지역 전부. 장소(숙박 제외)가 있는 시군구(analysis/place_signgu.json의 법정동 코드, --min-places 이상)를
@@ -17,7 +17,7 @@
   3. 같은 지역의 기존 장소와 이름 점수 2 이상이면 이미 있는 장소다(추가하지 않는다).
   4. 못 맞춘 후보는 국문 관광정보 KorService2/searchKeyword2로 찾아(같은 시군구 · 이름 점수 2 이상 · 관광지 타입 우선) 좌표를 얻고,
      250m 안의 기존 장소(또는 1km 안에서 이름이 절반 이상 겹치는 곳)가 있으면 그 장소로 본다.
-  5. 남은 후보가 새 장소다. id는 pop<관광정보 contentid>(앱 frontend scripts/add-popular-places.mjs와 같은 id), 범주는 관광정보 분류로(ktoCategory),
+  5. 남은 후보가 새 장소다. id는 pop<관광정보 contentid>(앱 yuramit-frontend scripts/add-popular-places.mjs와 같은 id), 범주는 관광정보 분류로(ktoCategory),
      추천 체류는 그 범주의 기존 중앙값, 출처에 관광정보 contentid를 적어 두어 다시 돌려도 같은 곳을 두 번 넣지 않는다.
      --apply 때 새 장소의 시군구 코드(관광정보 법정동 코드)도 analysis/place_signgu.json에 넣어 다음 실행의 조회 대상이 된다.
 

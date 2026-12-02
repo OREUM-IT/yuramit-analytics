@@ -416,3 +416,9 @@ T 범주 구성 그림의 회색(범주 미확인) 부분을 줄이기 위해, �
 - `analysis/popular_missing_places.csv`(앱 `scripts/data/popular-missing-places.csv`와 같은 파일, 2026-10-06 요청): 홈 「지금 인기 관광지」(방문 집중률) 명단에 나오지만 장소 표에 없던 14곳을 더했다. 안동계명산자연휴양림 · 남산예술센터 · 구공업전습소본관 · 솔오름(미악산) · 보문정(경주) · 경주 마우나오션 관광단지 · 소금강장천마을 · 한국가스공사 가스과학관 · 베니키아 산과바다(대포항) · 호림강나루공원 · 진해근대문화역사길 · 산호공원(용마공원) 시의 거리 · 대왕별 아이누리 · 거제 학동리 동백나무 숲. 4,841 → 4,855행. 마우나오션은 같은 주소 리조트의 카카오 좌표, 나머지는 행정동 경계 안의 주소 기준 대략 위치(지도 검증 필요)다. 동양자수박물관은 위치 근거가 없어 넣지 않았다.
 - `tools/add_popular_places.py`: 인기 관광지 조회 시군구를 장소가 많은 구 몇 곳에서 구 · 군 전부로 넓혔다(2026-10-06 요청, 앱 `POPULAR_DISTRICTS`와 같다). 서울 25 · 부산 16 · 대구 9 · 인천(옛 10개 구 · 군과 2026 개편 코드) 14. 앱은 대전 5 · 울산 5 · 창원 5도 같다(DA 모으기 대상 도시는 그대로). 한국가스공사 가스과학관(대구 동구) 같은 곳도 목록에 들어온다.
 - `tools/add_popular_places.py --scope all`(전수조사): 서울 · 부산 · 대구 · 인천 · 대전 · 울산 · 창원은 장소 표에 장소가 없는 구 · 군(대구 서구 · 인천 부평 · 계양 등)까지 부르도록 했다(`METRO_DISTRICTS`, 2026-10-06). 전수조사 대상은 157개 지역 · 255개 시군구다. 집중률 API는 `DATA_GO_KR_KEY`와 `apis.data.go.kr` 접속이 있는 곳에서 돌린다.
+
+## 2026-12-02 저장소 이동 (OREUM-IT/yuramit-analytics)
+
+- GitHub 저장소 `TourLabOrganization/Data-Analytics`가 `OREUM-IT/yuramit-analytics`로 옮겨졌다. 서비스 이름은 유람잇(옛 이름 Tour Navigator)이다. 분석 코드 · 입력 · 결과는 그대로다.
+- README 제목 · 소개와 이동 안내(새 주소, `git remote set-url`), `tools/` 도구 설명의 앱 저장소 이름(frontend → yuramit-frontend), `tour_scoring` 원본 저장소 주소(`OREUM-IT/Tour-Navigator-App`, 기준 커밋 · 날짜는 그대로)를 새 위치로 바꿨다.
+- 명세서(MD · Word · `spec_structure.json`)의 기존 앱 비교 기준 문장과 위 날짜별 기록은 작성 당시 이름을 그대로 둔다.

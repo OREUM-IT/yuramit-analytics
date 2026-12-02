@@ -5,7 +5,7 @@
     DATA_GO_KR_KEY=<키> python tools/add_odii_places.py --apply                    # 새 장소를 tour-places.csv 끝에 붙인다
     python tools/add_odii_places.py --from-json <폴더> --apply                      # 받아 둔 응답 JSON으로(네트워크 없이)
 
-규칙(앱 frontend src/lib/tour-collect.ts collectOdii와 같다):
+규칙(앱 yuramit-frontend src/lib/tour-collect.ts collectOdii와 같다):
   1. 오디 한국어 관광지 목록(Odii/themeBasedList langCode=ko, 쪽당 1,000행 · 최대 5쪽)을 받는다. 관광지(tid)마다 제목 · 좌표(mapY · mapX) · 주소(addr1 시도 · addr2 시군구).
   2. 지역은 주소로 정한다(광역시 · 특별시 · 세종은 그 이름, 그 밖은 시군구 이름에서 시 · 군을 뗀 것. 강원 고성 → 고성(강원), 경기 광주 → 경기광주,
      제주 · 서귀포 → 제주). 장소 표에 없는 지역이면 가장 가까운 장소(숙박 제외, 30km 안)의 지역, 그것도 없으면 건너뛴다.

@@ -1,4 +1,4 @@
-"""장소 표 「출처」 칸에서 작업 기록을 지운다(앱 frontend scripts/clean-place-sources.mjs cleanSource와 같은 규칙, 2026-10-04 사용자 요청).
+"""장소 표 「출처」 칸에서 작업 기록을 지운다(앱 yuramit-frontend scripts/clean-place-sources.mjs cleanSource와 같은 규칙, 2026-10-04 사용자 요청).
 
     python -m tools.clean_place_sources            # 바뀔 행 수만 찍는다
     python -m tools.clean_place_sources --apply    # analysis/tour-places.csv 출처 칸을 고친다
