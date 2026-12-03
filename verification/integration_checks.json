@@ -461,7 +461,8 @@
     "cleanup_step_11": "deleted the 9 stopped place tools and their tests, tools/moved.py and tools/fixtures/ (24 files, 12,905 lines); nothing outside tools/ imports tools.*; .gitattributes no longer lists tools/fixtures and keeps LICENSES/*.txt byte for byte",
     "notice": "NOTICE (scope: analysis/tour-places.csv coordinates) and LICENSES/CDLA-Permissive-2.0.txt, LICENSES/Apache-2.0.txt byte for byte the yuramit-data 223a0e0 files",
     "checks": [
-      "python -m unittest discover tools: 21 tests pass on Python 3.10, 3.11, 3.12, 3.13 (64 before; 4 tests that read the yuramit-data clone skip without it)",
+      "python -m unittest discover tools: 24 tests pass on Python 3.10, 3.11, 3.12, 3.13 (64 before; 21 at first, 3 added by the review fix below; 4 tests that read the yuramit-data clone skip without it)",
+      "review fix: the ctm id minting check reads only this repository's files (git ls-files --cached --others --exclude-standard) and notebook code cells, and needs a ctm string literal or sha1 together with ctm; a clean clone with python3.12 -m venv .venv in the repository root passes (it failed at 4efe726 on 4 pip files under .venv/); a minting line in a new not yet added tool file or in a notebook code cell still fails it",
       "python -m tools.pull_places --check passes; pulling 223a0e0 again changes no file",
       "DATA_VERSION.json equals python -m pipeline.place_tools.data_version --consumer analytics at 223a0e0 except the tag field",
       "audit_cosine_csvs.py 94 checks pass on the unchanged snapshot",

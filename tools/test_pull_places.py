@@ -6,19 +6,23 @@
 - 받은 English · 中文 · 日本語가 2026-12-03 결정대로다(Android 앱이 고른 영어 이름 17곳, 비운 공식 中文 · 日本語 7곳).
   yuramit-data 클론에 받은 커밋이 있으면 English가 그 커밋의 analytics 투영 · 정본 · 웹 투영과 같은지도 본다
 - 받은 좌표에 Overture Maps 값이 있어 NOTICE와 yuramit-data와 같은 라이선스 전문(LICENSES/)을 둔다
-- tools/에서 받은 장소 파일을 쓰는 것은 pull_places뿐이고, 장소 id를 만드는 코드가 없다(정리 단계 11단계, 설계 [소비자 고정])
+- tools/에서 받은 장소 파일을 쓰는 것은 pull_places뿐이고, 장소 id를 만드는 코드가 없다(정리 단계 11단계, 설계 [소비자 고정]).
+  id 점검은 이 저장소의 파일(git ls-files, 아직 add 하지 않은 새 파일 포함)만 읽어 저장소 뿌리의 .venv/ 등 무시된 폴더를 보지 않는다
 """
 import contextlib
 import csv
 import hashlib
 import io
 import json
+import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools import pull_places as pp
 
@@ -326,6 +330,45 @@ class OvertureNotice(unittest.TestCase):
             self.skipTest(f"yuramit-data 클론에 {commit[:12]}가 없다: {e}")
 
 
+CODE_SUFFIXES = (".py", ".js", ".cjs", ".mjs", ".ts", ".ipynb")
+CTM_LITERALS = ('"ctm', "'ctm", "`ctm")
+SHA1 = re.compile(r"sha-?1(?!\d)", re.IGNORECASE)
+
+
+def repo_files(root=ROOT):
+    """이 저장소의 파일: git이 추적하는 파일과 아직 git add 하지 않은 새 파일(git ls-files --cached --others
+    --exclude-standard, 저장소 뿌리 기준 / 경로, 정렬). .gitignore가 무시하는 곳(저장소 뿌리의 .venv/ · venv/,
+    node_modules/, __pycache__/ 등)과 지웠지만 커밋하지 않은 파일은 넣지 않는다. git 체크아웃이 아니면 None"""
+    try:
+        r = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           capture_output=True)
+    except OSError:
+        return None
+    if r.returncode != 0:
+        return None
+    rels = set(filter(None, r.stdout.decode("utf-8").split("\0")))  # 충돌 중인 파일은 단계마다 한 번씩 나온다
+    return sorted(rel for rel in rels if (root / rel).is_file())
+
+
+def code_text(path):
+    """코드로 읽을 글. 노트북(.ipynb)은 코드 셀 source만 잇는다(출력의 그림 base64 등은 코드가 아니다)"""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if path.suffix != ".ipynb":
+        return text
+    try:
+        cells = json.loads(text)["cells"]
+    except (ValueError, KeyError, TypeError):
+        return text
+    return "".join(s if isinstance(s, str) else "".join(s)
+                   for s in (c.get("source", "") for c in cells if c.get("cell_type") == "code"))
+
+
+def mints_place_id(text):
+    """수기 장소 id(ctm + sha1 앞 8자리)를 만드는 코드로 보이는가: ctm으로 시작하는 글자 상수가 있거나,
+    sha1(SHA1 · sha-1)과 ctm이 한 글에 함께 있다. ctm과 상관없는 해시 코드는 걸리지 않는다"""
+    return any(k in text for k in CTM_LITERALS) or ("ctm" in text and SHA1.search(text) is not None)
+
+
 class PlaceWriters(unittest.TestCase):
     """정리 단계(11단계) 뒤 tools/에서 받은 장소 파일을 다루는 것은 pull_places(와 그 시험)뿐이다(설계 [소비자 고정]).
     새 도구가 장소 표를 읽어야 하면 쓰지 않는 것을 확인하고 READERS에 더한다. 장소를 더하거나 고치는 일은 yuramit-data에서"""
@@ -340,14 +383,70 @@ class PlaceWriters(unittest.TestCase):
         self.assertEqual(found, [])
 
     def test_no_place_id_minting(self):
-        """수기 장소 id(ctm<sha1(지역|이름) 앞 8자리>)를 만드는 코드가 이 저장소에 없다(id는 yuramit-data가 만든다)"""
-        code = (".py", ".js", ".cjs", ".mjs", ".ts", ".ipynb")
-        skip = {".git", "node_modules", "__pycache__"}
-        found = sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
-                       if p.suffix in code and p.is_file() and not skip & set(p.relative_to(ROOT).parts)
-                       and p.name != "test_pull_places.py"
-                       and any(k in p.read_text(encoding="utf-8", errors="replace") for k in ("sha1", '"ctm', "'ctm", "`ctm")))
+        """수기 장소 id(ctm<sha1(지역|이름) 앞 8자리>)를 만드는 코드가 이 저장소에 없다(id는 yuramit-data가 만든다).
+        이 저장소의 파일(repo_files)만 읽으므로 저장소 뿌리의 .venv/ · venv/ 같은 무시된 폴더는 보지 않는다"""
+        files = repo_files()
+        if files is None:
+            self.skipTest("git 체크아웃이 아니라 이 저장소의 파일 목록(git ls-files)을 구할 수 없다")
+        me = Path(__file__).resolve().relative_to(ROOT).as_posix()
+        found = [rel for rel in files if rel.endswith(CODE_SUFFIXES) and rel != me
+                 and mints_place_id(code_text(ROOT / rel))]
         self.assertEqual(found, [])
+
+    def test_minting_pattern(self):
+        """ctm으로 시작하는 글자 상수, 또는 sha1과 ctm이 한 파일에 함께 있으면 id를 만드는 코드로 본다.
+        ctm과 상관없는 해시 코드(파일 sha1 등)는 걸리지 않는다"""
+        minting = ['pid = "ctm" + hashlib.sha1(f"{region}|{name}".encode()).hexdigest()[:8]',
+                   "pid = f'ctm{digest[:8]}'",
+                   "const id = `ctm${createHash('sha1').update(key).digest('hex').slice(0, 8)}`",
+                   "PREFIX = PREFIXES['manual']  # ctm\npid = PREFIX + hashlib.new('SHA1', key).hexdigest()[:8]"]
+        other = ["digest = hashlib.sha1(data).hexdigest()",
+                 "const h = crypto.createHash('sha1')",
+                 "# ctm ids come from yuramit-data\nrows = [r for r in rows if r['id'].startswith(PREFIX)]",
+                 "digest = hashlib.sha256(data).hexdigest()"]
+        for text in minting:
+            self.assertTrue(mints_place_id(text), text)
+        for text in other:
+            self.assertFalse(mints_place_id(text), text)
+
+    def test_notebook_outputs_are_not_code(self):
+        """노트북은 코드 셀만 읽는다. 출력(그림 base64 등)에 우연히 ctm · sha1 글자가 나와도 걸리지 않는다"""
+        nb = {"cells": [{"cell_type": "markdown", "source": ["'ctm' 설명\n"]},
+                        {"cell_type": "code", "source": ["import hashlib\n", "x = 1\n"],
+                         "outputs": [{"data": {"image/png": "iVBORctmQsha1AAA"}}]}],
+              "nbformat": 4}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a.ipynb"
+            path.write_text(json.dumps(nb), encoding="utf-8")
+            self.assertEqual(code_text(path), "import hashlib\nx = 1\n")
+            self.assertFalse(mints_place_id(code_text(path)))
+            nb["cells"][1]["source"] = 'pid = "ctm" + h[:8]'
+            path.write_text(json.dumps(nb), encoding="utf-8")
+            self.assertTrue(mints_place_id(code_text(path)))
+            path.write_text("{", encoding="utf-8")  # JSON이 아니면 파일 전체를 읽는다
+            self.assertEqual(code_text(path), "{")
+
+    @unittest.skipUnless(shutil.which("git"), "git이 없다")
+    def test_repo_files_skip_ignored(self):
+        """추적하는 파일과 아직 git add 하지 않은 새 파일은 읽고, .gitignore가 무시하는 .venv/ · venv/ · node_modules/ ·
+        __pycache__/ 와 지웠지만 커밋하지 않은 파일은 읽지 않는다. git 저장소가 아니면 None"""
+        mint = 'pid = "ctm" + hashlib.sha1(key).hexdigest()[:8]\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "analytics"
+            repo.mkdir()
+            with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": tmp}):  # 임시 폴더 위의 저장소를 찾지 않게
+                self.assertIsNone(repo_files(repo))
+            git(repo, "init", "-q")
+            files = {".gitignore": (ROOT / ".gitignore").read_text(encoding="utf-8"),
+                     "tools/old.py": "x = 1\n", "tools/gone.py": mint, "tools/new_tool.py": mint,
+                     ".venv/lib/python3.12/site-packages/pip/auth.py": mint, "venv/lib/x.py": mint,
+                     "node_modules/a/index.js": mint, "tools/__pycache__/old.cpython-312.pyc": mint}
+            for rel, text in files.items():
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                (repo / rel).write_text(text, encoding="utf-8")
+            git(repo, "add", ".gitignore", "tools/old.py", "tools/gone.py")
+            (repo / "tools/gone.py").unlink()
+            self.assertEqual(repo_files(repo), [".gitignore", "tools/new_tool.py", "tools/old.py"])
 
 
 if __name__ == "__main__":
