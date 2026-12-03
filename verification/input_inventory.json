@@ -1,7 +1,7 @@
 [
   {
     "file": "analysis/tour-places.csv",
-    "rows": 4386,
+    "rows": 4855,
     "columns": [
       "id",
       "권역",
@@ -22,7 +22,7 @@
       "링크"
     ],
     "encoding": "utf-8-sig",
-    "sha256": "a2689fdeb213663776a8a29d063e7631ddb19992329f204cf45ba4b2a195da04"
+    "sha256": "b29dd6f8d835ca3fd8990ecf6d2ec85c832467a29eb32b3fb96b0d388da66c12"
   },
   {
     "file": "analysis/citytour.csv",
@@ -425,25 +425,37 @@
   },
   {
     "file": "analysis/same_places.csv",
-    "rows": 73,
+    "rows": 90,
     "columns": [
       "keep",
       "drop",
       "reason"
     ],
     "encoding": "utf-8-sig",
-    "sha256": "418966fb9f5015da1fa7c77cc0146b32ef1e66f02b3f03406a758cff0982fc81"
+    "sha256": "147f40121214ed96ac20422c045d9e5827db055b88168895cf6157175401fd55"
   },
   {
     "file": "analysis/place_aliases.csv",
-    "rows": 73,
+    "rows": 90,
     "columns": [
       "drop",
       "keep",
       "reason"
     ],
     "encoding": "utf-8-sig",
-    "sha256": "10737b5cff9157f84141b7fa2293139d1768b42c345bb239b9be5abc4a3eb4d1"
+    "sha256": "da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb"
+  },
+  {
+    "file": "analysis/place_tombstones.csv",
+    "rows": 42,
+    "columns": [
+      "id",
+      "ko",
+      "reason",
+      "removedAt"
+    ],
+    "encoding": "utf-8-sig",
+    "sha256": "e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463"
   },
   {
     "file": "analysis/user_manual_places.csv",
@@ -542,7 +554,7 @@
   },
   {
     "file": "analysis/treasure_places.csv",
-    "rows": 559,
+    "rows": 532,
     "columns": [
       "region",
       "stopName",
@@ -558,10 +570,11 @@
       "descEn",
       "nearOk",
       "source",
-      "coord"
+      "coord",
+      "placeId"
     ],
     "encoding": "utf-8",
-    "sha256": "f78d44aea496201b6ade4b6bcfaacb9e54850476789b74e5a1f078131ef3956b"
+    "sha256": "fbbc732965bffde6ec7cbe0081b3bba362db7e8bbf3fbdc6ea2a5bb432bec068"
   },
   {
     "file": "analysis/k100_list.csv",
@@ -578,7 +591,7 @@
       "source"
     ],
     "encoding": "utf-8",
-    "sha256": "05a5ff62bd5f0fa8f2e81a08cccf8871eef392c4b587c7b0b78f4eaa26eefaab"
+    "sha256": "c92d79b7c544daeb73fe27b783e7cccd0f55458dce3418c91d76b5c2ac71f12c"
   },
   {
     "file": "analysis/open_tourism_list.csv",
@@ -593,7 +606,7 @@
       "source"
     ],
     "encoding": "utf-8",
-    "sha256": "41b0d7d0dfeddbaaba60df74456ae5e6564711d24b25f4e7ae0b74f7712586d3"
+    "sha256": "c6a65f9a885602ac0e752adf6e1de73ad10cbc857ef5796dce4c08a38b1a956c"
   },
   {
     "file": "analysis/open_tourism_places.csv",
@@ -735,16 +748,21 @@
   },
   {
     "file": "analysis/place_fixes.csv",
-    "rows": 18,
+    "rows": 350,
     "columns": [
       "id",
       "city",
       "lat",
       "lng",
-      "reason"
+      "reason",
+      "ko",
+      "en",
+      "zh",
+      "ja",
+      "es"
     ],
     "encoding": "utf-8",
-    "sha256": "cfcd7fda8c40a8e6fbbe9d13a8f5c321999b852b08eb9205c276e8c24a517865"
+    "sha256": "f088219e19ce2d151adf05e2a7f7af0575f4209d234815bcc8263803f84f5518"
   },
   {
     "file": "analysis/unesco_list.csv",
@@ -826,5 +844,178 @@
     ],
     "encoding": "utf-8",
     "sha256": "31f33793e4d5377d892518cf058e21e0b91b625c9d52e8b031949d18f17d8709"
+  },
+  {
+    "file": "analysis/gangneung_places.csv",
+    "rows": 71,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "2c9dcbf9955660fd6a8a4b6acbeb65013002b4783fe8bb616275ccaa1826c1eb"
+  },
+  {
+    "file": "analysis/jeonju_places.csv",
+    "rows": 69,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "bd1fc2c01b337b6bb889aeb84f11ded06804437230856a1d2234021e10662070"
+  },
+  {
+    "file": "analysis/island_places.csv",
+    "rows": 37,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "fd66b37de8ef5e799a719758c371701006db04f7e9cfee4e11bc7a2b207d0619"
+  },
+  {
+    "file": "analysis/resort_places.csv",
+    "rows": 127,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "d9386cef46adda75c2c6d65115b47da81905f25e286ecaf23a26d4bc16e225cd"
+  },
+  {
+    "file": "analysis/food_list_places.csv",
+    "rows": 105,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "a99b739cd193f3ae56d762a574da628e8e3ad15443cc0035c4610246c1d18c76"
+  },
+  {
+    "file": "analysis/place_notes.csv",
+    "rows": 11,
+    "columns": [
+      "id",
+      "ko",
+      "en",
+      "list"
+    ],
+    "encoding": "utf-8",
+    "sha256": "e1270bdd01aa6d84cafade579c6c6c848f0dba8f23c3f54e9099a53fc665b9ba"
+  },
+  {
+    "file": "analysis/bakery_places.csv",
+    "rows": 90,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "e46e5473ffff7efba20fdf9ed10b0e893f0f60d8a5f7b3885852ac9404724469"
+  },
+  {
+    "file": "analysis/popular_missing_places.csv",
+    "rows": 14,
+    "columns": [
+      "region",
+      "stopName",
+      "tours",
+      "ko",
+      "en",
+      "cat",
+      "lat",
+      "lng",
+      "signgu",
+      "muni",
+      "desc",
+      "descEn",
+      "nearOk",
+      "source",
+      "coord"
+    ],
+    "encoding": "utf-8",
+    "sha256": "9819674421c6f3262c10ef684902887ee8b289c631c86ba7e81f319568c4ec82"
   }
 ]
