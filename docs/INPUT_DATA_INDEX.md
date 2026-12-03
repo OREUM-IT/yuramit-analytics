@@ -7,9 +7,17 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 분석 결과(`analysis/outputs_cosine/run_20260929_234547_706228/` · `age_upgrade/results/` · `demographic_upgrade/results/` · `tour_scoring/data/region-demographics.json` 등)는
 3,109행으로 다시 계산했습니다. 관광지 군집은 G 10 → 8군집, GC 10 → 7군집으로 바뀌었고, 9곳은 시티투어 경유지가 아니라 T·TC 군집 · 적격 234코스 · 시티투어 점수 · 테마 추천 결과는 그대로입니다(자세한 내용은 [이관 기록](RELEASE_NOTES.md)).
 
+2026-12-02: 장소 표 네 파일(`analysis/tour-places.csv` · `place_signgu.json` · `place_aliases.csv` · `place_tombstones.csv`)은
+yuramit-data(장소 정본)에서 `python -m tools.pull_places`로 받습니다. 받은 버전(커밋 · inputsSha · 파일별 sha256)은
+[`analysis/DATA_VERSION.json`](../analysis/DATA_VERSION.json)에 있고, 아래 표의 네 줄은 pull_places가 맞춥니다.
+카테고리는 정본 분류 catFinal, 中文 · 日本語는 공식 이름만입니다. English는 공식 영어 이름 또는 사람이 고친 영어 이름,
+둘 다 없으면 한국어 이름입니다(2026-12-03 결정, 1단계 표와 모든 행이 같음, [이관 기록](RELEASE_NOTES.md) 2026-12-02 · 12-03
+참고). `analysis/*_places.csv` 같은 수기 장소 표는
+옛 장소 표 도구의 입력 기록으로 남아 있고, 장소를 더하는 일은 yuramit-data에서 합니다.
+
 | 파일 | 행 수 | 열 수 | SHA256 |
 |---|---:|---:|---|
-| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `b29dd6f8d835ca3fd8990ecf6d2ec85c832467a29eb32b3fb96b0d388da66c12` |
+| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `dba882493fcd921101d9481dabf4def164e8bf71cb928c318f9240eb7dd6b1d9` |
 | [analysis/citytour_manual_places.csv](../analysis/citytour_manual_places.csv) | 124 | 13 | `26951dc66690823d300413eb04cd7b1edb5d2b1c6e6ce2e12e2ccfd962664b4b` |
 | [analysis/popular_manual_places.csv](../analysis/popular_manual_places.csv) | 100 | 4 | `c25c3544f11423ebb48355f7c5b7dc5cc7bbb0742a6f700b5327ca5ed4798b05` |
 | [analysis/related_manual_places.csv](../analysis/related_manual_places.csv) | 67 | 14 | `e02fba63c491dee30bd09543d16984cdeff15aa72ac58309fd3c6872ab9007f3` |
@@ -45,7 +53,7 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 | [analysis/place_notes.csv](../analysis/place_notes.csv) | 11 | 4 | `e1270bdd01aa6d84cafade579c6c6c848f0dba8f23c3f54e9099a53fc665b9ba` |
 | [analysis/bakery_places.csv](../analysis/bakery_places.csv) | 90 | 15 | `e46e5473ffff7efba20fdf9ed10b0e893f0f60d8a5f7b3885852ac9404724469` |
 | [analysis/related_added/related_mentioned_missing_2026-10-03.csv](../analysis/related_added/related_mentioned_missing_2026-10-03.csv) | 842 | 4 | `c0920fb295ed1f7b4266d7f22b223393a74ddfc2eefcd3978003c5d7e620fea2` |
-| [analysis/place_signgu.json](../analysis/place_signgu.json) | 4,855 | 2 (id, 코드) | `0687c30c3650a788443767dba5c5d4db473de9a1fd4a0cd3bf60425b9150f3c2` |
+| [analysis/place_signgu.json](../analysis/place_signgu.json) | 4,855 | 2 (id, 코드) | `b487cf4d70b8a11de3bd5d4a46c82ddadf7f27bc1a9cccb96e70a1cee66e2da5` |
 | [analysis/citytour.csv](../analysis/citytour.csv) | 280 | 13 | `cea012bccbeb03bc8abc841e1be6b6e5310df547dcd8d6ade9c51c638d865324` |
 | [analysis/stop_category_review.csv](../analysis/stop_category_review.csv) | 30 | 4 | `3cd2219d4290dcac5204adb865a4677f030182ae05e020778dbe4785f45dc70b` |
 | [analysis/spending_csv/spend_region.csv](../analysis/spending_csv/spend_region.csv) | 233 | 4 | `b57eaea72fa6b060347393748e00676c160326921375b048af2486e6d632a31c` |

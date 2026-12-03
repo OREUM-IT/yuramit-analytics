@@ -1,0 +1,9 @@
+# 받은 장소 파일(yuramit-data에서 tools/pull_places.py로 받는다)과 시험 픽스처는 sha256으로 고정한다.
+# 체크아웃 · 커밋 때 줄바꿈을 바꾸지 않게 한다(Git for Windows 기본 core.autocrlf=true에서도 바이트가 그대로여야
+# `python -m tools.pull_places --check`와 tools/test_pull_places.py가 맞는다).
+analysis/tour-places.csv -text
+analysis/place_signgu.json -text
+analysis/place_aliases.csv -text
+analysis/place_tombstones.csv -text
+analysis/DATA_VERSION.json -text
+tools/fixtures/* -text

@@ -11,6 +11,9 @@ from pathlib import Path
 from tools import add_manual_places as m
 from tools.add_popular_places import COLUMNS
 
+# 고정 픽스처: 1단계(PR #31) 장소 표 사본. 실제 analysis/ 장소 표는 yuramit-data에서 받아 바뀐다(tools/fixtures/README.md)
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
 
 def place(pid, region, ko, lat, lng, cat="herit", stay="60", macro="경주"):
     p = {c: "" for c in COLUMNS}
@@ -239,15 +242,16 @@ class Cli(unittest.TestCase):
 
 
 class CommittedTables(unittest.TestCase):
-    """커밋된 입력 표를 다시 돌려도 새 id가 생기지 않는다(합친 id · 뺀 id · 고친 장소를 되살리지 않는다)"""
+    """커밋된 입력 표를 다시 돌려도 새 id가 생기지 않는다(합친 id · 뺀 id · 고친 장소를 되살리지 않는다).
+    장소 표 · 별칭 · 묘비는 1단계 고정 픽스처다. 받은 정본 표와의 대조는 tools/test_pull_places.py가 한다"""
 
     def setUp(self):
         from tools.add_popular_places import read_places
         from tools.merge_same_places import read_aliases
 
-        self.places = read_places(m.PLACES_CSV)
-        self.aliases = {drop: keep for drop, (keep, _) in read_aliases(m.ALIASES_CSV).items()}
-        self.tombstones = m.read_tombstones()
+        self.places = read_places(FIXTURES / "tour-places.csv")
+        self.aliases = {drop: keep for drop, (keep, _) in read_aliases(FIXTURES / "place_aliases.csv").items()}
+        self.tombstones = m.read_tombstones(FIXTURES / "place_tombstones.csv")
         # 수기 장소 표(지역 · 이름 · 좌표 열이 있는 analysis/*_places.csv). popular_manual_places · same_places는 장소 표가 아니다
         self.tables = sorted(p for p in (m.ROOT / "analysis").glob("*_places.csv") if {"region", "ko", "lat", "lng"} <= set((m.read_manual(p) or [{}])[0]))
 
