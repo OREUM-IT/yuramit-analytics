@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
-"""tools/pull_places.py · tools/moved.py 점검. python -m unittest tools.test_pull_places
+"""tools/pull_places.py 점검. python -m unittest tools.test_pull_places
 
 - 이 저장소의 받은 장소 파일 · 입력 목록 · 입력 문서가 analysis/DATA_VERSION.json과 같다(설계 [소비자 고정])
 - 임시 git 저장소를 yuramit-data 대신 써서 받기 · 다시 받기 · 멈춰야 할 때를 본다(네트워크 없이)
-- 옮긴 장소 표 도구는 실행하면 안내만 내고 장소 표를 건드리지 않는다
+- 받은 English · 中文 · 日本語가 2026-12-03 결정대로다(Android 앱이 고른 영어 이름 17곳, 비운 공식 中文 · 日本語 7곳).
+  yuramit-data 클론에 받은 커밋이 있으면 English가 그 커밋의 analytics 투영 · 정본 · 웹 투영과 같은지도 본다
+- 받은 좌표에 Overture Maps 값이 있어 NOTICE와 yuramit-data와 같은 라이선스 전문(LICENSES/)을 둔다
+- tools/에서 받은 장소 파일을 쓰는 것은 pull_places뿐이고, 장소 id를 만드는 코드가 없다(정리 단계 11단계, 설계 [소비자 고정])
 """
 import contextlib
 import csv
@@ -17,7 +20,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools import moved
 from tools import pull_places as pp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,26 +199,155 @@ class ReceivedFiles(unittest.TestCase):
         self.assertIn("DATA_VERSION과 같다", out.getvalue())
 
 
-class MovedTools(unittest.TestCase):
-    """옮긴 장소 표 도구는 실행하면 안내만 내고(종료 코드 2) 장소 표를 건드리지 않는다"""
+# 2026-12-03 사용자 결정 (1): 공식 영어 이름 자리를 Android 앱이 고른 이름으로 고친 17곳(yuramit-data 8단계에서 흡수)은
+# 그 이름을 English에 쓴다(웹과 같다). 결정이 바뀌면 yuramit-data에서 고친 뒤 다시 받고 이 표를 같이 고친다
+ANDROID_EN = {
+    "ctt111": "Seosan Dongbu Traditional Market Pocket Park",
+    "ctt234": "Taean National Maritime Museum",
+    "ctt281": "Gonggi Village Cypress Forest",
+    "ctt283": "2018 PyeongChang Winter Olympics Memorial Hall",
+    "rs2": "Sono Calm Del Pino",
+    "rs3": "Sono Belle Del Pino",
+    "rs11": "Sono Felice Village Del Pino",
+    "rs46": "High1 Resort Hill Condominium",
+    "rs99": "Sono Belle Cheonan",
+    "rs138": "High1 Resort Valley Condominium",
+    "rs186": "Windy Hill Hotel & Resort",
+    "rs215": "Inje Speedium Hotel",
+    "rs432": "Hound Hotel Mokpo Peace Plaza",
+    "rs503": "Hotel Yaja Mokpo Peace Plaza",
+    "rs508": "Sangju Silver Sand Beach Auto Campground",
+    "rs525": "Gloucester Hotel KINTEX",
+    "rs548": "Sono Belle Jeju New Building",
+}
+# 그 가운데 공식 中文 · 日本語가 다른 시설(상위 시설)의 이름이라 비운 7곳(yuramit-data 8단계). English도 위 이름으로 바뀌어
+# 상위 시설 영어 이름이 아니다
+CLEARED_ZH_JA = ("rs525", "rs186", "rs46", "rs138", "rs508", "rs215", "rs548")
 
-    def test_every_place_writer_is_stopped(self):
-        writers = {p.stem for p in (ROOT / "tools").glob("*.py")
-                   if p.stem.startswith(("add_", "apply_", "merge_", "clean_")) or p.stem == "verify_coords"}
-        self.assertEqual(writers, set(moved.INSTEAD))
 
-    def test_run_prints_notice(self):
-        """`python -m tools.<도구>`와 `python tools/<도구>.py`(스크립트 방식) 모두 안내 · 종료 코드 2"""
-        before = {t: (ROOT / t).read_bytes() for t in pp.FILES.values()}
-        for tool in sorted(moved.INSTEAD):
-            for how, cmd in (("-m", ["-m", f"tools.{tool}"]), ("script", [f"tools/{tool}.py"])):
-                with self.subTest(tool=tool, how=how):
-                    r = subprocess.run([sys.executable, *cmd, "--apply"], cwd=ROOT, capture_output=True, text=True)
-                    self.assertEqual(r.returncode, 2, r.stderr)
-                    self.assertIn(f"tools/{tool}.py는 yuramit-data로 옮겼습니다", r.stderr)
-                    self.assertIn("python -m tools.pull_places", r.stderr)
-                    self.assertNotIn("Traceback", r.stderr)
-        self.assertEqual({t: (ROOT / t).read_bytes() for t in pp.FILES.values()}, before)
+def received_tour(root=ROOT):
+    data = (root / pp.FILES[pp.TOUR]).read_bytes().decode("utf-8-sig")
+    return {r["id"]: r for r in csv.DictReader(io.StringIO(data, newline=""))}
+
+
+class ReceivedNames(unittest.TestCase):
+    """받은 장소 표의 이름 열이 2026-12-03 결정대로다(yuramit-data 없이 돈다)"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tour = received_tour()
+
+    def test_android_chosen_english_is_used(self):
+        for pid, en in ANDROID_EN.items():
+            with self.subTest(pid):
+                row = self.tour[pid]
+                self.assertEqual(row["English"], en)
+                self.assertNotEqual(row["English"], row["이름(한국어)"])
+
+    def test_cleared_official_zh_ja(self):
+        self.assertLessEqual(set(CLEARED_ZH_JA), set(ANDROID_EN))
+        for pid in CLEARED_ZH_JA:
+            with self.subTest(pid):
+                self.assertEqual((self.tour[pid]["中文"], self.tour[pid]["日本語"]), ("", ""))
+
+    def test_english_never_empty(self):
+        """공식 · 사람이 고친 · 앱이 고른(17곳) 영어 이름이 없으면 한국어 이름이다. 빈 칸은 없다"""
+        self.assertEqual([pid for pid, r in self.tour.items() if not r["English"]], [])
+
+
+@unittest.skipUnless(shutil.which("git"), "git이 없다")
+class EnglishMatchesData(unittest.TestCase):
+    """받은 English가 DATA_VERSION 커밋의 yuramit-data 투영과 같다. yuramit-data 클론(--data와 같은 차례: YURAMIT_DATA_DIR,
+    ../yuramit-data)에 그 커밋이 없으면 건너뛴다"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.commit = json.loads((ROOT / pp.DATA_VERSION).read_text(encoding="utf-8"))["commit"]
+        try:
+            cls.data = pp.data_dir(None)
+            pp.git(cls.data, ["cat-file", "-e", f"{cls.commit}^{{commit}}"])
+        except pp.PullError as e:
+            raise unittest.SkipTest(f"yuramit-data 클론에 {cls.commit[:12]}가 없다: {e}")
+        cls.tour = received_tour()
+
+    def show(self, rel):
+        return pp.git(self.data, ["show", f"{self.commit}:data/derived/{rel}"])
+
+    def test_english_equals_analytics_projection(self):
+        projected = {r["id"]: r["English"] for r in csv.DictReader(io.StringIO(self.show(pp.TOUR).decode("utf-8-sig"), newline=""))}
+        self.assertEqual({pid: r["English"] for pid, r in self.tour.items()}, projected)
+
+    def test_english_is_canonical_name(self):
+        """English는 정본(places.json)의 한국어 이름이나 영어 이름 가운데 하나다. 17곳은 정본 영어 이름(nameEnSource=official)"""
+        canon = {p["id"]: p for p in json.loads(self.show("places.json").decode("utf-8"))["places"]}
+        for pid, r in self.tour.items():
+            self.assertIn(r["English"], (canon[pid]["nameKo"], canon[pid]["nameEn"]), pid)
+        for pid, en in ANDROID_EN.items():
+            self.assertEqual((canon[pid]["nameEn"], canon[pid]["nameEnSource"]), (en, "official"), pid)
+
+    def test_english_same_as_web(self):
+        """한국어 이름으로 대신하지 않은 English는 웹 투영(web/planner/places.json · added-places.json)의 en과 같다"""
+        web = {p["id"]: p["en"] for rel in ("web/planner/places.json", "web/planner/added-places.json")
+               for p in json.loads(self.show(rel).decode("utf-8"))}
+        for pid in ANDROID_EN:
+            self.assertEqual(web[pid], ANDROID_EN[pid], pid)
+        differ = sorted(pid for pid, r in self.tour.items() if r["English"] != r["이름(한국어)"] and web.get(pid) != r["English"])
+        self.assertEqual(differ, [])
+
+
+# yuramit-data LICENSES/와 바이트까지 같은 라이선스 전문(Overture 좌표, NOTICE)
+LICENSE_SHA256 = {
+    "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSES/CDLA-Permissive-2.0.txt": "4531a67d443284d93ffed0803df5b10634aff21c3d77e381f2d48af01d875868",
+}
+
+
+class OvertureNotice(unittest.TestCase):
+    """받은 장소 표에 Overture Maps 좌표가 있으므로 NOTICE와 라이선스 전문을 둔다(yuramit-data NOTICE와 같은 범위 표기)"""
+
+    def test_license_texts(self):
+        for rel, digest in LICENSE_SHA256.items():
+            self.assertEqual(hashlib.sha256((ROOT / rel).read_bytes()).hexdigest(), digest, rel)
+
+    def test_notice_names_received_table_and_licenses(self):
+        notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+        for needle in ("© Overture Maps Foundation", "CDLA-Permissive-2.0", "Apache-2.0", pp.FILES[pp.TOUR], *LICENSE_SHA256):
+            self.assertIn(needle, notice)
+
+    @unittest.skipUnless(shutil.which("git"), "git이 없다")
+    def test_same_as_data_licenses(self):
+        """yuramit-data 클론에 DATA_VERSION 커밋이 있으면 그 커밋의 LICENSES/와 바이트까지 같다"""
+        commit = json.loads((ROOT / pp.DATA_VERSION).read_text(encoding="utf-8"))["commit"]
+        try:
+            data = pp.data_dir(None)
+            for rel in LICENSE_SHA256:
+                self.assertEqual((ROOT / rel).read_bytes(), pp.git(data, ["show", f"{commit}:{rel}"]), rel)
+        except pp.PullError as e:
+            self.skipTest(f"yuramit-data 클론에 {commit[:12]}가 없다: {e}")
+
+
+class PlaceWriters(unittest.TestCase):
+    """정리 단계(11단계) 뒤 tools/에서 받은 장소 파일을 다루는 것은 pull_places(와 그 시험)뿐이다(설계 [소비자 고정]).
+    새 도구가 장소 표를 읽어야 하면 쓰지 않는 것을 확인하고 READERS에 더한다. 장소를 더하거나 고치는 일은 yuramit-data에서"""
+
+    READERS: set[str] = set()
+
+    def test_only_pull_places_touches_received_files(self):
+        names = [Path(t).name for t in pp.FILES.values()] + [Path(pp.DATA_VERSION).name]
+        found = sorted(p.name for p in (ROOT / "tools").glob("*.py")
+                       if p.name not in {"pull_places.py", "test_pull_places.py"} | self.READERS
+                       and any(n in p.read_text(encoding="utf-8") for n in names))
+        self.assertEqual(found, [])
+
+    def test_no_place_id_minting(self):
+        """수기 장소 id(ctm<sha1(지역|이름) 앞 8자리>)를 만드는 코드가 이 저장소에 없다(id는 yuramit-data가 만든다)"""
+        code = (".py", ".js", ".cjs", ".mjs", ".ts", ".ipynb")
+        skip = {".git", "node_modules", "__pycache__"}
+        found = sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
+                       if p.suffix in code and p.is_file() and not skip & set(p.relative_to(ROOT).parts)
+                       and p.name != "test_pull_places.py"
+                       and any(k in p.read_text(encoding="utf-8", errors="replace") for k in ("sha1", '"ctm', "'ctm", "`ctm")))
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

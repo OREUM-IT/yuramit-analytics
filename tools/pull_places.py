@@ -3,7 +3,9 @@
 
 이 저장소는 장소 목록 · 좌표 · 이름 · 분류 · 별칭 · 묘비를 만들지 않는다. 고칠 것은 yuramit-data에서 고친다
 (`make place-add` · `make place-merge` · `make place-fix` → `make places`, yuramit-data docs/pipeline.md
-「장소 정본 다루기」). 옛 장소 표 도구는 실행하면 안내만 내고 멈춘다(tools/moved.py).
+「장소 정본 다루기」). 장소 표를 만들던 옛 도구(tools/add_* · apply_* · merge_same_places · clean_place_sources ·
+verify_coords)와 그 안내(tools/moved.py) · 시험 픽스처(tools/fixtures/)는 정리 단계(11단계, 2026-12-03)에서 지웠다
+(git 기록에 남아 있다). tools/에서 받은 장소 파일을 쓰는 것은 이 도구뿐이다(tools/test_pull_places.py가 본다).
 
     python -m tools.pull_places --ref <태그|커밋> [--data <yuramit-data 폴더>]   새 버전으로 받는다
     python -m tools.pull_places [--data <yuramit-data 폴더>]                     DATA_VERSION.json의 커밋을 다시 받는다
@@ -31,7 +33,8 @@ yuramit-data 폴더: --data → 환경변수 YURAMIT_DATA_DIR → 이 저장소 
 공식 이름만(앱이 옮긴 이름은 웹 번역 파일에만 있다, 2026-12-02 결정), 행 순서 = 웹 장소 순서, 좌표 = JS 숫자 표기.
 English = 공식 영어 이름 또는 사람이 고친 영어 이름(yuramit-data places/fixes.csv field=name의 en), 둘 다 없으면
 한국어 이름(2026-12-03 결정, 1단계 표와 같은 규칙. docs/RELEASE_NOTES.md 2026-12-03 「English 열을 1단계 규칙으로 받는다」).
-Android 앱이 고른 영어 이름 17곳(yuramit-data 8단계)은 이 결정에 들지 않아 미정이다.
+공식 영어 이름 자리를 Android 앱이 고른 이름으로 고친 17곳(yuramit-data 8단계)은 그 이름을 쓴다(2026-12-03 결정, 웹과
+같다. docs/RELEASE_NOTES.md 2026-12-03 「8단계 장소 표를 받는다」).
 받은 표는 sha256으로 고정돼 있으므로 이 저장소에서 고치지 않는다. 고칠 것은 yuramit-data가 고친 뒤 다시 받는다.
 분석 스냅숏(analysis/outputs_cosine/run_* · age_upgrade/results 등)은 다시 돌리지 않는다. 새 장소 표로 분석을
 다시 하는 것은 따로 정한다.

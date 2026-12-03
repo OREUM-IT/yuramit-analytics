@@ -1,0 +1,72 @@
+yuramit-analytics
+Third-party data notice
+
+This repository redistributes place coordinate values that come from Overture
+Maps data. They arrive with the place tables pulled from OREUM-IT/yuramit-data
+(tools/pull_places.py; the pinned commit is in analysis/DATA_VERSION.json) and
+appear in analysis/tour-places.csv (the `위도` and `경도` columns). The other
+pulled files (analysis/place_signgu.json, place_aliases.csv and
+place_tombstones.csv) hold no coordinates. The analysis snapshots
+(analysis/outputs_cosine/, age_upgrade/, demographic_upgrade/, tour_scoring/
+and the other result files) were made from the earlier place table before
+these coordinates arrived and have not been rerun.
+
+
+Overture Maps Foundation
+------------------------
+
+© Overture Maps Foundation, https://overturemaps.org
+
+Source
+  Overture Maps, places theme, release 2026-09-23.1.
+
+What was taken
+  Coordinate values (latitude and longitude) only. No Overture names,
+  addresses, categories or other attributes were copied.
+  1,192 of the 1,207 Android app coordinate fixes absorbed by yuramit-data
+  used Overture places as evidence; 693 of them use an Overture place point
+  coordinate as-is, and the other 499 were only checked against Overture
+  places. All 1,192 rows are in analysis/tour-places.csv.
+
+What changed
+  On 2026-12-03 yuramit-data absorbed these coordinates into its
+  places/fixes.csv and data/derived/ outputs. This repository received them
+  unchanged through tools/pull_places.py (yuramit-data 223a0e0).
+
+License
+  The Overture Maps places theme is licensed under the
+  Community Data License Agreement - Permissive, Version 2.0
+  (CDLA-Permissive-2.0), https://cdla.dev/permissive-2-0/
+  Records of the places theme sourced from Foursquare (since 2025-09) are
+  licensed under the Apache License, Version 2.0 (Apache-2.0),
+  https://www.apache.org/licenses/LICENSE-2.0
+  Which of the records used came from Foursquare was not recorded, so both
+  licenses apply to these coordinate values. The places theme contains no
+  OpenStreetMap data, so the ODbL does not apply.
+
+  Full texts (the same files as yuramit-data LICENSES/):
+    LICENSES/CDLA-Permissive-2.0.txt
+    LICENSES/Apache-2.0.txt
+  Full notice: NOTICE at the root of OREUM-IT/yuramit-data,
+  https://github.com/OREUM-IT/yuramit-data (per-row sources are in its
+  places/fixes.csv `source` column).
+
+  The data is provided "as is", without warranties or conditions of any kind;
+  see the license texts.
+
+
+한국어 요약
+-----------
+
+이 레포의 analysis/tour-places.csv(위도 · 경도 열)에는 Overture Maps places 테마(릴리스 2026-09-23.1)의
+좌표 값이 들어 있다(© Overture Maps Foundation, https://overturemaps.org). yuramit-data가 2026-12-03에
+흡수한 Android 앱 좌표 고침 1,207행 가운데 1,192행이 Overture 장소를 근거로 썼고(693행은 Overture 장소 점
+좌표를 그대로, 499행은 Overture 장소와 대조만 했다), 이 레포는 그 장소 표를 tools/pull_places.py로 그대로
+받는다(받은 커밋은 analysis/DATA_VERSION.json). 1,192행은 모두 analysis/tour-places.csv에 있다. 받은 다른
+파일(place_signgu.json · place_aliases.csv · place_tombstones.csv)에는 좌표가 없고, 분석 스냅숏은 이 좌표가
+들어오기 전의 장소 표로 만든 그대로다(다시 돌리지 않았다).
+옮긴 것은 좌표 값뿐이다(이름 · 주소 · 카테고리 없음). 라이선스는 CDLA-Permissive-2.0
+(https://cdla.dev/permissive-2-0/)과, Foursquare에서 온 레코드에 붙는 Apache-2.0
+(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare에서 왔는지 기록하지 않았으므로
+둘 다 적는다. 전문은 LICENSES/에 있다(yuramit-data LICENSES/와 같은 파일). OpenStreetMap 데이터가 없어
+ODbL은 해당하지 않는다.
