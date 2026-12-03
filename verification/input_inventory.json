@@ -1,7 +1,7 @@
 [
   {
     "file": "analysis/tour-places.csv",
-    "rows": 4855,
+    "rows": 4827,
     "columns": [
       "id",
       "권역",
@@ -22,7 +22,7 @@
       "링크"
     ],
     "encoding": "utf-8-sig",
-    "sha256": "dba882493fcd921101d9481dabf4def164e8bf71cb928c318f9240eb7dd6b1d9"
+    "sha256": "6270b9f678dadfb45d94a0e86b3dda5bc201dee42e0a7ad52d69e156b5129a40"
   },
   {
     "file": "analysis/citytour.csv",
@@ -436,14 +436,14 @@
   },
   {
     "file": "analysis/place_aliases.csv",
-    "rows": 90,
+    "rows": 118,
     "columns": [
       "drop",
       "keep",
       "reason"
     ],
     "encoding": "utf-8-sig",
-    "sha256": "da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb"
+    "sha256": "b2b324f5a8b51d193a00305b1d38747ccd1662e9b6ab2805c756fdbf2ba736be"
   },
   {
     "file": "analysis/place_tombstones.csv",

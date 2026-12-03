@@ -442,5 +442,32 @@
       "legacy Node tests pass",
       "2026-12-03 re-pull at yuramit-data 332ca23: English equals the step-1 table (9cc34db) on all 4,855 rows; versus the 5cccfd6 pull only the English cells of rs119 and rs284 differ (ids, row order, the other 16 columns and the other 3 received files are byte for byte the same); DATA_VERSION.json equals `python -m pipeline.place_tools.data_version --consumer analytics` at 332ca23 except the tag field; python -m unittest discover tools 64 tests pass on Python 3.11, 3.12, 3.13; pull_places --check passes and re-pulling changes no file; audit_cosine_csvs.py 94 checks, verify_reference.py and tour_scoring Node tests pass on the unchanged snapshot"
     ]
+  },
+  "places_step8_pull_and_cleanup": {
+    "date": "2026-12-03",
+    "analysis_run": "run_20260929_234547_706228 (unchanged, not rerun)",
+    "input_change": "re-pulled analysis/tour-places.csv, place_signgu.json, place_aliases.csv and place_tombstones.csv from yuramit-data develop 223a0e0 (step 8, deployed; same tree as 8079356, which the web pins; inputsSha 49d11584..., no tag yet) with python -m tools.pull_places --ref 223a0e0b4e4f414f811076c07b9f556aaa4e5806",
+    "decisions": "English keeps the step-1 rule, and the 17 English names chosen by the Android app on official-name rows are used (2026-12-03, same as the web): ctt111 ctt234 ctt281 ctt283 rs2 rs3 rs11 rs46 rs99 rs138 rs186 rs215 rs432 rs503 rs508 rs525 rs548",
+    "tour_places_vs_332ca23": {
+      "rows": "4,855 -> 4,827: 28 ids merged (all are new place_aliases.csv drops, 90 -> 118 rows, the 90 earlier rows unchanged; the 27 keep ids are in the table); remaining row order unchanged; place_tombstones.csv byte for byte the same",
+      "coordinates": "1,207 rows change latitude and longitude (the accepted Android coordinate fixes); the 출처 column changes on exactly these 1,207 rows; 1,192 of them used Overture Maps places as evidence, 693 are Overture place point coordinates",
+      "english": "17 rows, the Android-chosen names above; English is the Korean name on 1,218 rows (1,222 before, 4 of them merged away)",
+      "zh_ja": "13 official values cleared on 7 places (rs525 rs186 rs46 rs138 rs508 rs215 rs548: 中文 7, 日本語 6) whose official names were another facility's; 3 gained (nax1090 中文 and 日本語, nax1196 日本語); official 中文 789 -> 781, 日本語 906 -> 898",
+      "other_cells": "권역 1 (ctm6d0240cd), 지역 3 (nax321, ctm8311c78e, ctm6d0240cd), 지정구역 1 (nax959), 설명 4 (ywx7, ywx9, ctm8beb23f0, ctm6d0240cd), 링크 9 (Kakao Map links filled); category, Korean name, stay minutes and UNESCO unchanged on the remaining rows",
+      "place_signgu": "4,855 -> 4,827 keys; 2 values change (ctm8311c78e 41830 -> 41820, ctm6d0240cd 47130 -> 31170)",
+      "category_counts": "herit 1,471 -> 1,460, heal 773 -> 762, activity 571 -> 566, food 808 -> 807, sea 472 and stay 760 unchanged (merges only)"
+    },
+    "snapshot": "analysis snapshot (3,109 places) not rerun; among its ids 11 were merged away, 219 changed coordinates, 17 changed English and 1 (nax321) changed region",
+    "cleanup_step_11": "deleted the 9 stopped place tools and their tests, tools/moved.py and tools/fixtures/ (24 files, 12,905 lines); nothing outside tools/ imports tools.*; .gitattributes no longer lists tools/fixtures and keeps LICENSES/*.txt byte for byte",
+    "notice": "NOTICE (scope: analysis/tour-places.csv coordinates) and LICENSES/CDLA-Permissive-2.0.txt, LICENSES/Apache-2.0.txt byte for byte the yuramit-data 223a0e0 files",
+    "checks": [
+      "python -m unittest discover tools: 24 tests pass on Python 3.10, 3.11, 3.12, 3.13 (64 before; 21 at first, 3 added by the review fix below; 4 tests that read the yuramit-data clone skip without it)",
+      "review fix: the ctm id minting check reads only this repository's files (git ls-files --cached --others --exclude-standard) and notebook code cells, and needs a ctm string literal or sha1 together with ctm; a clean clone with python3.12 -m venv .venv in the repository root passes (it failed at 4efe726 on 4 pip files under .venv/); a minting line in a new not yet added tool file or in a notebook code cell still fails it",
+      "python -m tools.pull_places --check passes; pulling 223a0e0 again changes no file",
+      "DATA_VERSION.json equals python -m pipeline.place_tools.data_version --consumer analytics at 223a0e0 except the tag field",
+      "audit_cosine_csvs.py 94 checks pass on the unchanged snapshot",
+      "verify_reference.py passes; score_survey.py and recommend_reference.py run on reference_calc/demo_answers.json",
+      "legacy Node tests pass (npm test --prefix tour_scoring)"
+    ]
   }
 }

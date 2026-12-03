@@ -11,19 +11,21 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 yuramit-data(장소 정본)에서 `python -m tools.pull_places`로 받습니다. 받은 버전(커밋 · inputsSha · 파일별 sha256)은
 [`analysis/DATA_VERSION.json`](../analysis/DATA_VERSION.json)에 있고, 아래 표의 네 줄은 pull_places가 맞춥니다.
 카테고리는 정본 분류 catFinal, 中文 · 日本語는 공식 이름만입니다. English는 공식 영어 이름 또는 사람이 고친 영어 이름,
-둘 다 없으면 한국어 이름입니다(2026-12-03 결정, 1단계 표와 모든 행이 같음, [이관 기록](RELEASE_NOTES.md) 2026-12-02 · 12-03
-참고). `analysis/*_places.csv` 같은 수기 장소 표는
-옛 장소 표 도구의 입력 기록으로 남아 있고, 장소를 더하는 일은 yuramit-data에서 합니다.
+둘 다 없으면 한국어 이름이고(2026-12-03 결정, 1단계 표와 같은 규칙), 공식 영어 이름 자리를 Android 앱이 고른 이름으로 고친
+17곳은 그 이름입니다(2026-12-03 결정, 웹과 같음). 지금 받은 것은 yuramit-data `223a0e0`(8단계, 4,827곳)이며 이전 받기
+(`332ca23`, 4,855곳)와 다른 점은 [이관 기록](RELEASE_NOTES.md) 2026-12-03 「8단계 장소 표를 받는다」에 있습니다. 받은 좌표
+일부는 Overture Maps 값이라 고지를 [NOTICE](../NOTICE)에 둡니다. `analysis/*_places.csv` 같은 수기 장소 표는
+옛 장소 표 도구(정리 단계 2026-12-03에 지움)의 입력 기록으로 남아 있고, 장소를 더하는 일은 yuramit-data에서 합니다.
 
 | 파일 | 행 수 | 열 수 | SHA256 |
 |---|---:|---:|---|
-| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `dba882493fcd921101d9481dabf4def164e8bf71cb928c318f9240eb7dd6b1d9` |
+| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,827 | 17 | `6270b9f678dadfb45d94a0e86b3dda5bc201dee42e0a7ad52d69e156b5129a40` |
 | [analysis/citytour_manual_places.csv](../analysis/citytour_manual_places.csv) | 124 | 13 | `26951dc66690823d300413eb04cd7b1edb5d2b1c6e6ce2e12e2ccfd962664b4b` |
 | [analysis/popular_manual_places.csv](../analysis/popular_manual_places.csv) | 100 | 4 | `c25c3544f11423ebb48355f7c5b7dc5cc7bbb0742a6f700b5327ca5ed4798b05` |
 | [analysis/related_manual_places.csv](../analysis/related_manual_places.csv) | 67 | 14 | `e02fba63c491dee30bd09543d16984cdeff15aa72ac58309fd3c6872ab9007f3` |
 | [analysis/crowd_manual_places.csv](../analysis/crowd_manual_places.csv) | 7 | 14 | `e4b0f9d62ce97e177d56c184d3e7dcf229d15fb663e1e1e4c586070e943dbfca` |
 | [analysis/same_places.csv](../analysis/same_places.csv) | 90 | 3 | `147f40121214ed96ac20422c045d9e5827db055b88168895cf6157175401fd55` |
-| [analysis/place_aliases.csv](../analysis/place_aliases.csv) | 90 | 3 | `da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb` |
+| [analysis/place_aliases.csv](../analysis/place_aliases.csv) | 118 | 3 | `b2b324f5a8b51d193a00305b1d38747ccd1662e9b6ab2805c756fdbf2ba736be` |
 | [analysis/place_tombstones.csv](../analysis/place_tombstones.csv) | 42 | 4 | `e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463` |
 | [analysis/user_manual_places.csv](../analysis/user_manual_places.csv) | 3 | 14 | `69b734d7dd0f1313e5a50c70a0e0a0f30475abdeae476cd548432a6194c5b7d7` |
 | [analysis/popular_match.csv](../analysis/popular_match.csv) | 4 | 4 | `00391b88a0526e0cbb04e0ab5f1688950564884d2139e5085a3156e8f0247463` |
@@ -53,7 +55,7 @@ yuramit-data(장소 정본)에서 `python -m tools.pull_places`로 받습니다.
 | [analysis/place_notes.csv](../analysis/place_notes.csv) | 11 | 4 | `e1270bdd01aa6d84cafade579c6c6c848f0dba8f23c3f54e9099a53fc665b9ba` |
 | [analysis/bakery_places.csv](../analysis/bakery_places.csv) | 90 | 15 | `e46e5473ffff7efba20fdf9ed10b0e893f0f60d8a5f7b3885852ac9404724469` |
 | [analysis/related_added/related_mentioned_missing_2026-10-03.csv](../analysis/related_added/related_mentioned_missing_2026-10-03.csv) | 842 | 4 | `c0920fb295ed1f7b4266d7f22b223393a74ddfc2eefcd3978003c5d7e620fea2` |
-| [analysis/place_signgu.json](../analysis/place_signgu.json) | 4,855 | 2 (id, 코드) | `b487cf4d70b8a11de3bd5d4a46c82ddadf7f27bc1a9cccb96e70a1cee66e2da5` |
+| [analysis/place_signgu.json](../analysis/place_signgu.json) | 4,827 | 2 (id, 코드) | `0fa8e8abf3a3d9d0d8a37c04cd83481f41ce7fb6b2f008ad281f6874a8daa29c` |
 | [analysis/citytour.csv](../analysis/citytour.csv) | 280 | 13 | `cea012bccbeb03bc8abc841e1be6b6e5310df547dcd8d6ade9c51c638d865324` |
 | [analysis/stop_category_review.csv](../analysis/stop_category_review.csv) | 30 | 4 | `3cd2219d4290dcac5204adb865a4677f030182ae05e020778dbe4785f45dc70b` |
 | [analysis/spending_csv/spend_region.csv](../analysis/spending_csv/spend_region.csv) | 233 | 4 | `b57eaea72fa6b060347393748e00676c160326921375b048af2486e6d632a31c` |
