@@ -29,8 +29,10 @@ yuramit-data 폴더: --data → 환경변수 YURAMIT_DATA_DIR → 이 저장소 
 
 받는 값(yuramit-data docs/contract.md 「web/* · analytics/*」): 카테고리 = catFinal(앱과 같다), 中文 · 日本語 =
 공식 이름만(앱이 옮긴 이름은 웹 번역 파일에만 있다, 2026-12-02 결정), 행 순서 = 웹 장소 순서, 좌표 = JS 숫자 표기.
-English 열 규칙은 미정이다(1단계 표와 2행 차이, docs/RELEASE_NOTES.md 2026-12-02 「장소 표를 yuramit-data에서 받는다」).
-받은 표는 sha256으로 고정돼 있으므로 이 저장소에서 고치지 않고, yuramit-data가 정한 뒤 다시 받는다.
+English = 공식 영어 이름 또는 사람이 고친 영어 이름(yuramit-data places/fixes.csv field=name의 en), 둘 다 없으면
+한국어 이름(2026-12-03 결정, 1단계 표와 같은 규칙. docs/RELEASE_NOTES.md 2026-12-03 「English 열을 1단계 규칙으로 받는다」).
+Android 앱이 고른 영어 이름 17곳(yuramit-data 8단계)은 이 결정에 들지 않아 미정이다.
+받은 표는 sha256으로 고정돼 있으므로 이 저장소에서 고치지 않는다. 고칠 것은 yuramit-data가 고친 뒤 다시 받는다.
 분석 스냅숏(analysis/outputs_cosine/run_* · age_upgrade/results 등)은 다시 돌리지 않는다. 새 장소 표로 분석을
 다시 하는 것은 따로 정한다.
 """

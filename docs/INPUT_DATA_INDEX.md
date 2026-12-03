@@ -10,13 +10,14 @@ CSV 행 수는 헤더를 제외한 실제 레코드 수입니다. 원자료, 집
 2026-12-02: 장소 표 네 파일(`analysis/tour-places.csv` · `place_signgu.json` · `place_aliases.csv` · `place_tombstones.csv`)은
 yuramit-data(장소 정본)에서 `python -m tools.pull_places`로 받습니다. 받은 버전(커밋 · inputsSha · 파일별 sha256)은
 [`analysis/DATA_VERSION.json`](../analysis/DATA_VERSION.json)에 있고, 아래 표의 네 줄은 pull_places가 맞춥니다.
-카테고리는 정본 분류 catFinal, 中文 · 日本語는 공식 이름만입니다. English 열 규칙은 미정입니다(1단계 표와 2행 차이,
-[이관 기록](RELEASE_NOTES.md) 2026-12-02 참고). `analysis/*_places.csv` 같은 수기 장소 표는
+카테고리는 정본 분류 catFinal, 中文 · 日本語는 공식 이름만입니다. English는 공식 영어 이름 또는 사람이 고친 영어 이름,
+둘 다 없으면 한국어 이름입니다(2026-12-03 결정, 1단계 표와 모든 행이 같음, [이관 기록](RELEASE_NOTES.md) 2026-12-02 · 12-03
+참고). `analysis/*_places.csv` 같은 수기 장소 표는
 옛 장소 표 도구의 입력 기록으로 남아 있고, 장소를 더하는 일은 yuramit-data에서 합니다.
 
 | 파일 | 행 수 | 열 수 | SHA256 |
 |---|---:|---:|---|
-| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `be7d101a5b4db7aa8a682cc4f110daff9bb5455a2f9f19f0b0bc92980bfd9589` |
+| [analysis/tour-places.csv](../analysis/tour-places.csv) | 4,855 | 17 | `dba882493fcd921101d9481dabf4def164e8bf71cb928c318f9240eb7dd6b1d9` |
 | [analysis/citytour_manual_places.csv](../analysis/citytour_manual_places.csv) | 124 | 13 | `26951dc66690823d300413eb04cd7b1edb5d2b1c6e6ce2e12e2ccfd962664b4b` |
 | [analysis/popular_manual_places.csv](../analysis/popular_manual_places.csv) | 100 | 4 | `c25c3544f11423ebb48355f7c5b7dc5cc7bbb0742a6f700b5327ca5ed4798b05` |
 | [analysis/related_manual_places.csv](../analysis/related_manual_places.csv) | 67 | 14 | `e02fba63c491dee30bd09543d16984cdeff15aa72ac58309fd3c6872ab9007f3` |
