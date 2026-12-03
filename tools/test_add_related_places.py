@@ -11,7 +11,8 @@ from pathlib import Path
 from tools import add_related_places as m
 from tools.add_popular_places import JsonDirApi
 
-ROOT = Path(__file__).resolve().parents[1]
+# 고정 픽스처: 1단계(PR #31) 장소 표 사본. 실제 analysis/ 장소 표는 yuramit-data에서 받아 바뀐다(tools/fixtures/README.md)
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def body(items, total=None):
@@ -54,7 +55,7 @@ class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.places = self.tmp / "tour-places.csv"
-        shutil.copy(ROOT / "analysis" / "tour-places.csv", self.places)
+        shutil.copy(FIXTURES / "tour-places.csv", self.places)
         self.fx = self.tmp / "fx"
         self.fx.mkdir()
 
@@ -76,7 +77,7 @@ class EndToEnd(unittest.TestCase):
         self.put("search_없는곳.json", [])
         self.put("search_새호텔.json", [search("새호텔", "9104", 35.81, 129.31, ctype="32", addr="경북 경주시 호텔길 1")])
         api = JsonDirApi(self.fx)
-        signgu = m.read_signgu(ROOT / "analysis" / "place_signgu.json")
+        signgu = m.read_signgu(FIXTURES / "place_signgu.json")
         used, cand, new = m.collect(api, places, signgu, dt.date(2026, 10, 3), log=lambda *_: None, regions=["경주"], apply_signgu=signgu)
         self.assertEqual(used["47130"], "202608")
         self.assertEqual([(c["관광지"], c["판정"]) for c in cand],
@@ -104,7 +105,7 @@ class EndToEnd(unittest.TestCase):
         self.put("related_47130_202608_p1.json", [row("불국사", "석굴암", 1)])
         before = self.places.read_bytes()
         out = self.tmp / "out"
-        rc = m.main(["--places", str(self.places), "--signgu", str(ROOT / "analysis" / "place_signgu.json"), "--from-json", str(self.fx),
+        rc = m.main(["--places", str(self.places), "--signgu", str(FIXTURES / "place_signgu.json"), "--from-json", str(self.fx),
                      "--out", str(out), "--regions", "경주", "--today", "2026-10-03"])
         self.assertEqual(rc, 0)
         self.assertEqual(self.places.read_bytes(), before)

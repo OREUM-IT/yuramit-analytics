@@ -10,7 +10,8 @@ from pathlib import Path
 from tools import verify_coords as v
 from tools.add_popular_places import JsonDirApi
 
-ROOT = Path(__file__).resolve().parents[1]
+# 고정 픽스처: 1단계(PR #31) 장소 표 사본. 실제 analysis/ 장소 표는 yuramit-data에서 받아 바뀐다(tools/fixtures/README.md)
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def body(items):
@@ -34,7 +35,7 @@ class VerifyCoords(unittest.TestCase):
         (self.fx / name).write_text(json.dumps(body(items), ensure_ascii=False), encoding="utf-8")
 
     def test_match_difference_and_missing(self):
-        places = v.read_places(ROOT / "analysis" / "tour-places.csv")
+        places = v.read_places(FIXTURES / "tour-places.csv")
         by = {p["id"]: p for p in places}
         bul, mus = by["gjx1"], by["gjx4"]  # 불국사 · 국립경주박물관
         self.put("search_불국사.json", [search("불국사", "126508", float(bul["위도"]) + 0.0005, float(bul["경도"]))])
@@ -52,12 +53,12 @@ class VerifyCoords(unittest.TestCase):
         self.assertEqual(r3["판정"], "못 찾음")
 
     def test_city_prefix_query_and_cli(self):
-        places = v.read_places(ROOT / "analysis" / "tour-places.csv")
+        places = v.read_places(FIXTURES / "tour-places.csv")
         p = next(x for x in places if x["이름(한국어)"].startswith("경주 ") and x["카테고리"] != "stay")
         rest = p["이름(한국어)"][len("경주 "):]
         self.put(f"search_{rest}.json", [search(rest, "777", float(p["위도"]), float(p["경도"]))])
         out = self.tmp / "out"
-        rc = v.main(["--from-json", str(self.fx), "--regions", "경주", "--skip-cat", "stay", "food", "--out", str(out)])
+        rc = v.main(["--places", str(FIXTURES / "tour-places.csv"), "--signgu", str(FIXTURES / "place_signgu.json"), "--from-json", str(self.fx), "--regions", "경주", "--skip-cat", "stay", "food", "--out", str(out)])
         self.assertEqual(rc, 0)
         files = sorted(out.glob("coord_check_*.csv"))
         self.assertEqual(len(files), 1)
